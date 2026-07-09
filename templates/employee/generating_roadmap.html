@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Generating Roadmap | NexusAI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body class="bg-slate-50 flex items-center justify-center min-h-screen">
+
+<div class="premium-card p-12 max-w-xl w-full text-center">
+
+    <div class="text-6xl mb-6">
+        🧠
+    </div>
+
+    <h1 class="text-3xl font-bold mb-4">
+        Generating Your AI Roadmap
+    </h1>
+
+    <p class="text-slate-500 mb-8">
+
+        NexusAI is analysing your resume and creating a personalized onboarding roadmap.
+
+    </p>
+
+    <div class="w-16 h-16 mx-auto border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mb-8"></div>
+
+    <div class="space-y-3 text-left">
+
+        <p>✅ Reading Resume</p>
+
+        <p>✅ Understanding Skills</p>
+
+        <p>✅ Matching Company Role</p>
+
+        <p>🤖 Generating Personalized Learning Plan...</p>
+
+    </div>
+
+    <p class="mt-8 text-sm text-slate-400">
+
+        This usually takes a few minutes.
+
+    </p>
+
+</div>
+
+<script>
+
+async function generateRoadmap(){
+
+    const response = await fetch(
+        "/employee/generate-roadmap",
+        {
+            method:"POST"
+        }
+    );
+
+    if(response.ok){
+
+        window.location =
+        "/employee/roadmap";
+
+    }
+
+}
+
+generateRoadmap();
+
+</script>
+
+</body>
+
+</html>

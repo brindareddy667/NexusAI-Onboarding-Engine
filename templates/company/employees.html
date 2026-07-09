@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Employees | NexusAI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body class="bg-slate-50">
+
+{% include "components/flash_messages.html" %}
+
+<div class="max-w-7xl mx-auto py-12 px-6">
+
+<!-- HEADER -->
+
+<div class="flex justify-between items-center mb-10">
+
+<div>
+
+<h1 class="text-4xl font-extrabold">
+
+Employees
+
+</h1>
+
+<p class="text-slate-500 mt-2">
+
+Manage employees in your organization.
+
+</p>
+
+</div>
+
+<div class="flex gap-4">
+
+<button
+onclick="openEmployeeModal()"
+class="btn-indigo">
+
++ Create Employee
+
+</button>
+
+<a
+href="/company/dashboard"
+class="px-5 py-3 border rounded-xl hover:bg-slate-100">
+
+← Back to Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+<!-- EMPLOYEE COUNT -->
+
+<div class="premium-card p-6 mb-8">
+
+<h2 class="text-2xl font-bold">
+
+Total Employees :
+<span id="employeeCount">
+
+0
+
+</span>
+
+</h2>
+
+</div>
+
+<!-- EMPLOYEE TABLE -->
+
+<div class="premium-card p-8">
+
+<h2 class="text-2xl font-bold mb-6">
+
+Employee Directory
+
+</h2>
+
+<table class="w-full">
+
+<thead>
+
+<tr class="border-b">
+
+<th class="text-left py-4">
+
+Name
+
+</th>
+
+<th class="text-left">
+
+Email
+
+</th>
+
+<th class="text-left">
+
+Role
+
+</th>
+
+<th class="text-left">
+
+Status
+
+</th>
+
+<th class="text-left">
+
+Action
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="employeeTable">
+
+<tr>
+
+<td
+colspan="5"
+class="text-center py-8 text-slate-400">
+
+Loading Employees...
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- ========================= -->
+
+<!-- CREATE EMPLOYEE MODAL -->
+
+<div
+    id="employeeModal"
+    class="hidden fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+
+    <div class="bg-white w-full max-w-lg rounded-3xl p-8">
+
+        <h2 class="text-2xl font-bold mb-6">
+            Create Employee
+        </h2>
+
+        <form
+           id="employeeForm"
+           onsubmit="createEmployee(event)">
+
+            <input
+    id="employeeName"
+    name="full_name"
+    type="text"
+    placeholder="Full Name"
+    class="w-full p-4 border rounded-xl mb-4"
+    required>
+
+            <input
+    id="employeeEmail"
+    name="email"
+    type="email"
+    placeholder="Email"
+    class="w-full p-4 border rounded-xl mb-4"
+    required>
+
+            <select
+    id="employeeRole"
+    name="role"
+    class="w-full p-4 border rounded-xl mb-6">
+
+    <option value="Developer">Developer</option>
+    <option value="Intern">Intern</option>
+    <option value="HR">HR</option>
+
+</select>
+
+            <div class="flex justify-end gap-3">
+
+                <button
+                    type="button"
+                    onclick="closeEmployeeModal()"
+                    class="px-5 py-3 rounded-xl border">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    id="createEmployeeBtn"
+                    type="submit"
+                    class="btn-indigo">
+
+                    Create
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+
+<!-- CREDENTIALS POPUP -->
+
+<div
+id="credentialsModal"
+class="fixed inset-0 bg-black/50 hidden justify-center items-center z-50">
+
+<div class="bg-white rounded-2xl p-8 w-[520px] shadow-xl">
+
+<h2 class="text-2xl font-bold mb-4">
+
+Employee Created Successfully
+
+</h2>
+
+<p class="text-slate-500 mb-6">
+
+Share these login credentials with the employee.
+
+</p>
+
+<div class="space-y-4">
+
+<div>
+
+<label class="font-semibold">
+
+Email
+
+</label>
+
+<input
+id="generatedEmail"
+readonly
+class="w-full border rounded-xl p-3 mt-2 bg-slate-50">
+
+</div>
+
+<div>
+
+<label class="font-semibold">
+
+Temporary Password
+
+</label>
+
+<input
+id="generatedPassword"
+readonly
+class="w-full border rounded-xl p-3 mt-2 bg-slate-50">
+
+</div>
+
+</div>
+
+<div class="flex justify-end gap-4 mt-8">
+
+<button
+onclick="copyCredentials()"
+class="btn-indigo">
+
+Copy Credentials
+
+</button>
+
+<button
+onclick="closeCredentialsModal()"
+class="border px-5 py-3 rounded-xl">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+loadEmployees();
+
+function loadEmployees(){
+
+fetch("/company/employees-data")
+
+.then(response=>response.json())
+
+.then(data=>{
+
+document.getElementById("employeeCount").innerHTML=data.length;
+
+let rows="";
+
+if(data.length===0){
+
+rows=`
+
+<tr>
+
+<td colspan="5"
+
+class="text-center py-10 text-slate-400">
+
+No Employees Found
+
+</td>
+
+</tr>
+
+`;
+
+}
+
+else{
+
+data.forEach(emp=>{
+
+rows+=`
+
+<tr class="border-b">
+
+<td class="py-5">
+
+${emp.name}
+
+</td>
+
+<td>
+
+${emp.email}
+
+</td>
+
+<td>
+
+${emp.role}
+
+</td>
+
+<td>
+
+<span class="${
+    emp.status === "INVITED"
+        ? "bg-yellow-100 text-yellow-700"
+        : emp.status === "ACTIVE"
+        ? "bg-blue-100 text-blue-700"
+        : emp.status === "ROADMAP_IN_PROGRESS"
+        ? "bg-orange-100 text-orange-700"
+        : emp.status === "ROADMAP_COMPLETED"
+        ? "bg-emerald-100 text-emerald-700"
+        : emp.status === "ASSESSMENT_IN_PROGRESS"
+        ? "bg-purple-100 text-purple-700"
+        : emp.status === "ONBOARDING_COMPLETED"
+        ? "bg-green-100 text-green-700"
+        : "bg-slate-100 text-slate-700"
+} px-3 py-1 rounded-full text-sm">
+
+${emp.status.replaceAll("_"," ")}
+
+</span>
+
+</td>
+
+<td>
+
+<a
+
+href="/company/employee/${emp.id}"
+
+class="text-indigo-600 font-semibold">
+
+View
+
+</a>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+document.getElementById("employeeTable").innerHTML=rows;
+
+});
+
+}
+
+function openEmployeeModal(){
+
+document
+.getElementById("employeeModal")
+.classList.remove("hidden");
+
+document
+.getElementById("employeeModal")
+.classList.add("flex");
+
+}
+
+function closeEmployeeModal(){
+
+document
+.getElementById("employeeModal")
+.classList.remove("flex");
+
+document
+.getElementById("employeeModal")
+.classList.add("hidden");
+
+}
+
+async function createEmployee(event){
+
+    event.preventDefault();
+
+    const button = document.getElementById("createEmployeeBtn");
+
+    button.disabled = true;
+    button.innerText = "Creating...";
+
+    const form = document.getElementById("employeeForm");
+
+    const formData = new FormData(form);
+
+    try{
+
+        const response = await fetch(
+            "/company/create-employee",
+            {
+                method:"POST",
+                body:formData
+            }
+        );
+
+        const data = await response.json();
+
+        if(!data.success){
+
+            showToast(
+                data.message,
+                "warning"
+            );
+
+            button.disabled = false;
+            button.innerText = "Create Employee";
+
+            return;
+
+        }
+
+        closeEmployeeModal();
+
+        showToast(
+            "Employee created successfully.",
+            "success"
+        );
+
+        document.getElementById(
+            "generatedEmail"
+        ).value = data.email;
+
+        document.getElementById(
+            "generatedPassword"
+        ).value = data.password;
+
+        document
+        .getElementById("credentialsModal")
+        .classList.remove("hidden");
+
+        document
+        .getElementById("credentialsModal")
+        .classList.add("flex");
+
+        form.reset();
+
+        loadEmployees();
+
+    }
+    catch(error){
+
+        showToast(
+            "Unable to create employee.",
+            "error"
+        );
+
+    }
+
+    button.disabled = false;
+    button.innerText = "Create Employee";
+
+}
+
+function closeCredentialsModal(){
+
+document
+.getElementById("credentialsModal")
+.classList.remove("flex");
+
+document
+.getElementById("credentialsModal")
+.classList.add("hidden");
+
+}
+
+function copyCredentials(){
+
+const email =
+document.getElementById(
+"generatedEmail"
+).value;
+
+const password =
+document.getElementById(
+"generatedPassword"
+).value;
+
+navigator.clipboard.writeText(
+
+`Email: ${email}
+Password: ${password}`
+
+);
+
+showToast(
+    "Credentials copied successfully.",
+    "success"
+);
+
+}
+
+</script>
+<script src="/static/js/toast.js"></script>
+</body>
+
+</html>

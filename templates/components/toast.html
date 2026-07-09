@@ -1,0 +1,45 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+<div id="toast-container"
+     class="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+
+    {% for category, message in messages %}
+
+    <div id="toast"
+         class="{% if category=='success' %}bg-emerald-500{% elif category=='error' %}bg-red-500{% else %}bg-yellow-500{% endif %} text-white px-6 py-4 rounded-2xl shadow-xl font-medium min-w-[350px] text-center">
+
+        {{ message }}
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<script>
+
+setTimeout(() => {
+
+    const toast =
+        document.getElementById("toast-container");
+
+    if (toast) {
+
+        toast.style.transition = "all .4s ease";
+        toast.style.opacity = "0";
+
+        setTimeout(() => {
+
+            toast.remove();
+
+        }, 400);
+
+    }
+
+}, 3000);
+
+</script>
+
+{% endif %}
+{% endwith %}

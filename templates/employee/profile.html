@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NexusAI | Employee Profile</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body class="bg-slate-100">
+
+{% include "components/flash_messages.html" %}
+
+<!-- ============================= -->
+<!-- NAVBAR -->
+<!-- ============================= -->
+
+<nav class="glass-nav px-10 py-5 flex justify-between items-center">
+
+<a
+href="dashboard"
+class="text-3xl font-extrabold">
+
+Nexus<span class="text-indigo-600">AI</span>
+
+</a>
+
+<div class="flex items-center gap-5">
+
+
+</div>
+
+</nav>
+
+<!-- ============================= -->
+
+<div class="max-w-7xl mx-auto py-10 px-6">
+
+<!-- HEADER -->
+
+<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-10 mb-8">
+
+<div class="flex justify-between items-center">
+
+<div class="flex items-center gap-8">
+
+{% if employee.profile_photo %}
+
+<img
+src="/{{ employee.profile_photo }}"
+class="w-36 h-36 rounded-full object-cover border-4 border-indigo-100 shadow">
+
+{% else %}
+
+<div class="w-36 h-36 rounded-full bg-indigo-600 text-white flex justify-center items-center text-5xl font-bold">
+
+{{ employee.first_name[0] }}
+
+</div>
+
+{% endif %}
+
+<div>
+
+<h1 class="text-5xl font-bold">
+
+{{ employee.first_name }}
+
+{{ employee.last_name }}
+
+</h1>
+
+<p class="text-slate-500 text-lg mt-2">
+
+Employee ID : {{ employee.id }}
+
+</p>
+
+<div class="flex gap-3 mt-5">
+
+<span class="bg-indigo-100 text-indigo-700 px-5 py-2 rounded-full font-semibold">
+
+{{ employee.department }}
+
+</span>
+
+<span class="bg-emerald-100 text-emerald-700 px-5 py-2 rounded-full font-semibold">
+
+{{ employee.role }}
+
+</span>
+
+{% if employee.profile_completed %}
+
+<span class="bg-green-100 text-green-700 px-5 py-2 rounded-full font-semibold">
+
+Profile Complete
+
+</span>
+
+{% else %}
+
+<span class="bg-yellow-100 text-yellow-700 px-5 py-2 rounded-full font-semibold">
+
+Incomplete
+
+</span>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<div class="flex gap-4">
+
+<a
+href="/company/edit-employee/{{employee.id}}"
+class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">
+
+Edit Profile
+
+</a>
+
+<a
+href="/employee/dashboard"
+class="px-6 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 font-semibold">
+
+Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+<!-- PERSONAL + EMPLOYMENT -->
+<!-- ================================= -->
+
+<div class="grid lg:grid-cols-2 gap-8 mb-8">
+
+<!-- Personal Information -->
+
+<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8">
+
+<h2 class="text-2xl font-bold mb-8">
+
+Personal Information
+
+</h2>
+
+<div class="grid grid-cols-2 gap-y-7 gap-x-8">
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+First Name
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.first_name }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Last Name
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.last_name }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Date of Birth
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.dob }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Gender
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.gender }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Phone Number
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.phone }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Personal Email
+
+</p>
+
+<p class="font-semibold text-lg mt-1 break-all">
+
+{{ employee.personal_email }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Employment -->
+
+<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8">
+
+<h2 class="text-2xl font-bold mb-8">
+
+Employment Information
+
+</h2>
+
+<div class="grid grid-cols-2 gap-y-7 gap-x-8">
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Employee ID
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.id }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Department
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.department }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Role
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.role }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Reporting Manager
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.reporting_manager }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Joining Date
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.joining_date }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Office Location
+
+</p>
+
+<p class="font-semibold text-lg mt-1">
+
+{{ employee.office_location }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+<!-- ADDRESS -->
+<!-- ================================= -->
+
+<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8 mb-8">
+
+<h2 class="text-2xl font-bold mb-8">
+
+Address Information
+
+</h2>
+
+<div class="grid lg:grid-cols-2 gap-10">
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Current Address
+
+</p>
+
+<p class="font-semibold text-lg mt-2 leading-8">
+
+{{ employee.current_address }}
+
+</p>
+
+</div>
+
+<div class="grid grid-cols-2 gap-8">
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+City
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.city }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+State
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.state }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Pincode
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.pincode }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+<!-- EMERGENCY + EDUCATION -->
+<!-- ================================= -->
+
+<div class="grid lg:grid-cols-2 gap-8 mb-8">
+
+<!-- Emergency Contact -->
+
+<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8">
+
+<h2 class="text-2xl font-bold mb-8">
+
+Emergency Contact
+
+</h2>
+
+<div class="space-y-7">
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Contact Name
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.emergency_name }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Relationship
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.emergency_relationship }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Phone Number
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.emergency_phone }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Education -->
+
+<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8">
+
+<h2 class="text-2xl font-bold mb-8">
+
+Education
+
+</h2>
+
+<div class="space-y-7">
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Highest Qualification
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.qualification }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+College / University
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.college }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Graduation Year
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.graduation_year }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400 mb-3">
+
+Languages Known
+
+</p>
+
+<div class="flex flex-wrap gap-2">
+
+{% for language in employee.languages.split(',') %}
+
+<span class="px-4 py-2 rounded-full bg-indigo-50 text-indigo-700 font-medium">
+
+{{ language.strip() }}
+
+</span>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+<!-- DOCUMENTS + BANKING -->
+<!-- ================================= -->
+
+<div class="grid lg:grid-cols-2 gap-8 mb-8">
+
+<!-- Documents -->
+
+<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8">
+
+<h2 class="text-2xl font-bold mb-8">
+
+Employee Documents
+
+</h2>
+
+<div class="space-y-5">
+
+<!-- Resume -->
+
+<div class="flex justify-between items-center border rounded-2xl p-5">
+
+<div>
+
+<p class="font-semibold">
+
+Resume
+
+</p>
+
+<p class="text-sm text-slate-500">
+
+Latest uploaded resume
+
+</p>
+
+</div>
+
+<a
+href="/{{ employee.resume_path }}"
+target="_blank"
+class="px-5 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">
+
+View
+
+</a>
+
+</div>
+
+<!-- Aadhaar -->
+
+<div class="flex justify-between items-center border rounded-2xl p-5">
+
+<div>
+
+<p class="font-semibold">
+
+Aadhaar Card
+
+</p>
+
+<p class="text-sm text-slate-500">
+
+{{ employee.aadhaar_number }}
+
+</p>
+
+</div>
+
+<a
+href="/{{ employee.aadhaar_file }}"
+target="_blank"
+class="px-5 py-2 rounded-xl border hover:bg-slate-50">
+
+View
+
+</a>
+
+</div>
+
+<!-- PAN -->
+
+<div class="flex justify-between items-center border rounded-2xl p-5">
+
+<div>
+
+<p class="font-semibold">
+
+PAN Card
+
+</p>
+
+<p class="text-sm text-slate-500">
+
+{{ employee.pan_number }}
+
+</p>
+
+</div>
+
+<a
+href="/{{ employee.pan_file }}"
+target="_blank"
+class="px-5 py-2 rounded-xl border hover:bg-slate-50">
+
+View
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Banking -->
+
+<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8">
+
+<h2 class="text-2xl font-bold mb-8">
+
+Banking Details
+
+</h2>
+
+<div class="space-y-7">
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Bank Name
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.bank_name }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Account Number
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+**** **** {{ employee.account_number[-4:] }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+IFSC Code
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.ifsc }}
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-slate-400">
+
+Blood Group
+
+</p>
+
+<p class="font-semibold text-lg mt-2">
+
+{{ employee.blood_group }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+<!-- FOOTER ACTIONS -->
+<!-- ================================= -->
+
+<div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-8">
+
+<div class="flex justify-between items-center">
+
+<div>
+
+<p class="text-slate-500 mt-2">
+
+All employee onboarding information has been successfully recorded.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+lucide.createIcons();
+
+</script>
+
+</body>
+
+</html>

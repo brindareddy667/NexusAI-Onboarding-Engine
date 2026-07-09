@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusAI | Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="bg-slate-50">
+
+ {% include "components/flash_messages.html" %}
+
+<div class="flex min-h-screen">
+
+    <!-- SIDEBAR -->
+
+    <aside 
+        class="w-72 bg-slate-950 text-white transition-all duration-300 flex flex-col">
+
+        <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+
+            <h2 class="text-2xl font-extrabold">
+                Nexus<span class="text-indigo-400">AI</span>
+            </h2>
+
+        </div>
+
+        <div class="p-6 flex-grow">
+
+            <p class="text-xs uppercase text-slate-500 mb-4">
+                Navigation
+            </p>
+
+            <div class="space-y-3">
+
+                <a href="/company/dashboard"
+                   class="flex items-center gap-3 p-3 rounded-xl bg-indigo-600">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/company/employees"
+                   class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-800 transition">
+                    <i data-lucide="users"></i>
+                    <span>Employees</span>
+                </a>
+
+                <a href="/company/knowledge-base"
+                   class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-800 transition">
+                    <i data-lucide="database"></i>
+                    <span>Knowledge Base</span>
+                </a>
+
+                <a href="/company/assessments"
+                   class="flex items-center gap-3 p-3 rounded-xl hover:bg-slate-800 transition">
+                    <i data-lucide="clipboard-check"></i>
+                    <span>Assessments</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="flex-1 p-8">
+
+        <!-- TOP BAR -->
+
+        <div class="flex justify-between items-center mb-10">
+
+            <div>
+
+                <h1 class="text-4xl font-extrabold">
+                    Welcome back,
+                    {{ company_name }}
+                </h1>
+
+                <p class="text-slate-500 mt-2">
+                    Manage onboarding, employees and knowledge from one place.
+                </p>
+
+            </div>
+
+            <div class="flex items-center gap-4">
+
+
+    <div class="relative">
+
+        <button
+            id="profileBtn"
+            onclick="toggleProfile()"
+            class="flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-4 py-2 hover:shadow transition">
+
+            <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">
+
+                {{ company_name[0] }}
+
+            </div>
+
+            <div class="text-left">
+
+                <p class="font-semibold">
+
+                    {{ company_name }}
+
+                </p>
+
+                <p class="text-xs text-slate-400">
+
+                    Organization
+
+                </p>
+
+            </div>
+
+        </button>
+
+        <div
+            id="profileMenu"
+            class="hidden absolute right-0 mt-3 bg-white rounded-xl border shadow-lg w-56 overflow-hidden">
+
+            <a
+                href="/company/settings"
+                class="block px-5 py-3 hover:bg-slate-50">
+
+                Settings
+
+            </a>
+
+            <a
+                href="/company/logout"
+                class="block px-5 py-3 text-red-600 hover:bg-red-50">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+        </div>
+
+        <!-- METRICS -->
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+
+            <div class="premium-card p-6">
+                <p class="text-slate-400 text-sm">Employees</p>
+                <h3 class="text-3xl font-bold mt-2">
+
+{{ employee_count }}
+
+</h3>
+            </div>
+
+            <div class="premium-card p-6">
+                <p class="text-slate-400 text-sm">Documents</p>
+                <h3 class="text-3xl font-bold mt-2">
+
+{{ document_count }}
+
+</h3>
+            </div>
+
+            <div class="premium-card p-6">
+                <p class="text-slate-400 text-sm">Assessments</p>
+                <h3 class="text-3xl font-bold mt-2">
+
+{{ assessment_count }}
+
+</h3>
+            </div>
+
+            <div class="premium-card p-6">
+                <p class="text-slate-400 text-sm">Completion</p>
+                <h3 class="text-3xl font-bold mt-2">
+    {{ completion_percentage }}%
+</h3>
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="premium-card p-8 mb-10">
+
+            <h3 class="text-xl font-bold mb-6">
+                Quick Actions
+            </h3>
+
+            <div class="flex gap-4 flex-wrap">
+
+                <button
+                    onclick="openEmployeeModal()"
+                    class="btn-indigo">
+
+                    Create Employee
+
+                </button>
+
+                <button
+onclick="window.location.href='/company/knowledge-base'"
+class="btn-indigo">
+
+Upload Knowledge Base
+
+</button>
+
+            </div>
+
+        </div>
+
+        <!-- EMPLOYEE TABLE -->
+
+        <div class="premium-card p-8">
+
+            <h3 class="text-xl font-bold mb-6">
+                Employees
+            </h3>
+
+            <table class="w-full">
+
+                <thead>
+
+                <tr class="text-left border-b">
+
+                    <th class="pb-4">Name</th>
+                    <th class="pb-4">Email</th>
+                    <th class="pb-4">Role</th>
+                    <th class="pb-4">Status</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody id="employeeTable">
+
+                    <tr>
+
+                        <td colspan="4"
+                            class="text-center py-8 text-slate-400">
+
+                            No employees yet
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- CREATE EMPLOYEE MODAL -->
+
+<div
+    id="employeeModal"
+    class="hidden fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+
+    <div class="bg-white w-full max-w-lg rounded-3xl p-8">
+
+        <h2 class="text-2xl font-bold mb-6">
+            Create Employee
+        </h2>
+
+        <form
+           id="employeeForm"
+           onsubmit="createEmployee(event)">
+
+            <input
+                id="employeeName"
+                type="text"
+                placeholder="Full Name"
+                class="w-full p-4 border rounded-xl mb-4">
+
+            <input
+                id="employeeEmail"
+                type="email"
+                placeholder="Email"
+                class="w-full p-4 border rounded-xl mb-4">
+
+            <select
+                id="employeeRole"
+                class="w-full p-4 border rounded-xl mb-6">
+
+                <option>Developer</option>
+                <option>Intern</option>
+                <option>HR</option>
+
+            </select>
+
+            <div class="flex justify-end gap-3">
+
+                <button
+                    type="button"
+                    onclick="closeEmployeeModal()"
+                    class="px-5 py-3 rounded-xl border">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-indigo">
+
+                    Create
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+lucide.createIcons();
+
+function openEmployeeModal() {
+
+    document
+        .getElementById("employeeModal")
+        .classList.remove("hidden");
+}
+
+function closeEmployeeModal() {
+
+    document
+        .getElementById("employeeModal")
+        .classList.add("hidden");
+}
+
+async function createEmployee(e) {
+
+    e.preventDefault();
+
+    const fd = new FormData();
+
+    fd.append(
+        "full_name",
+        document.getElementById(
+            "employeeName"
+        ).value
+    );
+
+    fd.append(
+        "email",
+        document.getElementById(
+            "employeeEmail"
+        ).value
+    );
+
+    fd.append(
+        "role",
+        document.getElementById(
+            "employeeRole"
+        ).value
+    );
+
+    const res =
+        await fetch(
+            "/company/create-employee",
+            {
+                method: "POST",
+                body: fd
+            }
+        );
+
+    const data =
+        await res.json();
+
+    closeEmployeeModal();
+
+    document
+        .getElementById(
+            "createdEmail"
+        ).innerText = data.email;
+
+    document
+        .getElementById(
+            "createdPassword"
+        ).innerText = data.password;
+
+    document
+        .getElementById(
+            "credentialsModal"
+        )
+        .classList.remove("hidden");
+}
+
+function copyCredentials() {
+
+    const text =
+`Email: ${
+document.getElementById("createdEmail").innerText
+}
+
+Password: ${
+document.getElementById("createdPassword").innerText
+}`;
+
+    navigator.clipboard.writeText(text);
+
+    setTimeout(() => {
+
+    closeCredentialsModal();
+
+}, 1000);
+}
+
+function closeCredentialsModal() {
+
+    document
+        .getElementById(
+            "credentialsModal"
+        )
+        .classList.add("hidden");
+}
+
+async function loadEmployees() {
+
+    const res =
+        await fetch(
+            "/company/employees-data"
+        );
+
+    const employees =
+        await res.json();
+
+    const table =
+        document.getElementById(
+            "employeeTable"
+        );
+
+    if (employees.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="4"
+                    class="text-center py-8 text-slate-400">
+
+                    No employees yet
+
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    table.innerHTML = "";
+
+    employees.forEach(emp => {
+
+        table.innerHTML += `
+            <tr class="border-b">
+
+                <td class="py-4">
+                    ${emp.name}
+                </td>
+
+                <td class="py-4">
+                    ${emp.email}
+                </td>
+
+                <td class="py-4">
+                    ${emp.role}
+                </td>
+
+                <td class="py-4">
+
+<span class="${
+    emp.status === "INVITED"
+        ? "bg-yellow-100 text-yellow-700"
+        : emp.status === "ACTIVE"
+        ? "bg-blue-100 text-blue-700"
+        : emp.status === "ROADMAP_IN_PROGRESS"
+        ? "bg-orange-100 text-orange-700"
+        : emp.status === "ROADMAP_COMPLETED"
+        ? "bg-emerald-100 text-emerald-700"
+        : emp.status === "ASSESSMENT_IN_PROGRESS"
+        ? "bg-purple-100 text-purple-700"
+        : emp.status === "ONBOARDING_COMPLETED"
+        ? "bg-green-100 text-green-700"
+        : "bg-slate-100 text-slate-700"
+} px-3 py-1 rounded-full text-xs">
+
+${emp.status.replaceAll("_"," ")}
+
+</span>
+
+</td>
+
+            </tr>
+        `;
+    });
+}
+
+loadEmployees();
+
+
+</script>
+
+<div
+    id="credentialsModal"
+    class="hidden fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+
+    <div class="bg-white p-8 rounded-3xl max-w-md w-full">
+
+        <div class="flex justify-between items-center mb-6">
+
+    <h2 class="text-2xl font-bold">
+        Employee Created
+    </h2>
+
+    <button
+        onclick="closeCredentialsModal()"
+        class="text-slate-400 hover:text-slate-700 text-2xl">
+
+        &times;
+
+    </button>
+
+</div>
+
+        <div class="space-y-3 mb-6">
+
+            <p>
+                <strong>Email:</strong>
+                <span id="createdEmail"></span>
+            </p>
+
+            <p>
+                <strong>Password:</strong>
+                <span id="createdPassword"></span>
+            </p>
+
+        </div>
+
+        <button
+            onclick="copyCredentials()"
+            class="btn-indigo w-full">
+
+            Copy Credentials
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function toggleProfile(){
+
+    document
+        .getElementById("profileMenu")
+        .classList.toggle("hidden");
+
+}
+
+window.addEventListener("click", function(e){
+
+    if(!e.target.closest("#profileBtn")){
+
+        document
+            .getElementById("profileMenu")
+            .classList.add("hidden");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

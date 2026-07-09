@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>NexusAI | Assessment</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body class="bg-slate-50">
+
+{% include "components/flash_messages.html" %}
+
+<div class="max-w-5xl mx-auto py-10 px-6">
+
+<a
+href="/employee/dashboard"
+class="text-indigo-600 font-semibold hover:underline">
+
+← Back to Dashboard
+
+</a>
+
+<div class="premium-card mt-6 p-8">
+
+<h1 class="text-4xl font-bold">
+
+AI Readiness Assessment
+
+</h1>
+
+<p class="text-slate-500 mt-3">
+
+Complete this assessment to evaluate your readiness for onboarding.
+
+</p>
+
+</div>
+
+{% if questions|length == 0 %}
+
+<div class="premium-card mt-8 p-12 text-center">
+
+<div class="text-6xl mb-6">
+
+📝
+
+</div>
+
+<h2 class="text-2xl font-bold">
+
+No Assessment Generated Yet
+
+</h2>
+
+<p class="text-slate-500 mt-3">
+
+Click below to generate your personalized AI assessment.
+
+</p>
+
+<a
+href="/employee/generating-assessment"
+class="btn-indigo mt-8 inline-block">
+
+Generate Assessment
+
+</a>
+
+</div>
+
+{% else %}
+
+<form
+method="POST"
+action="/employee/submit-assessment">
+
+<div class="space-y-8 mt-8">
+
+{% for question in questions %}
+
+<div class="premium-card p-6">
+
+<h3 class="text-xl font-semibold mb-4">
+
+Question {{ loop.index }}
+
+</h3>
+
+<p class="mb-5">
+
+{{ question.question }}
+
+</p>
+
+<textarea
+
+name="answer_{{ question.id }}"
+
+rows="5"
+
+class="w-full border rounded-xl p-4"
+
+placeholder="Write your answer here..."
+
+required></textarea>
+
+</div>
+
+{% endfor %}
+
+<div class="text-center">
+
+<button
+class="btn-indigo px-10 py-4">
+
+Submit Assessment
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+Employee Profile
+
+</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link
+rel="stylesheet"
+href="/static/css/style.css">
+
+<style>
+
+body{
+
+background:#f8fafc;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:22px;
+
+padding:30px;
+
+box-shadow:0 8px 30px rgba(0,0,0,.05);
+
+}
+
+.info{
+
+margin-bottom:18px;
+
+}
+
+.label{
+
+font-size:13px;
+
+color:#64748b;
+
+font-weight:600;
+
+margin-bottom:5px;
+
+}
+
+.value{
+
+font-size:16px;
+
+font-weight:600;
+
+color:#0f172a;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+{% include "components/flash_messages.html" %}
+
+<div class="max-w-7xl mx-auto py-10">
+
+<!-- HEADER -->
+
+<div class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-3xl p-10 text-white shadow-xl">
+
+<div class="flex justify-between items-center">
+
+<div>
+
+<h1 class="text-4xl font-bold">
+
+Employee Profile
+
+</h1>
+
+<p class="text-indigo-100 mt-3">
+
+Complete HR onboarding record
+
+</p>
+
+</div>
+
+<a
+href="/company/employees"
+class="bg-white text-indigo-700 px-6 py-3 rounded-xl font-semibold">
+
+← Back
+
+</a>
+
+</div>
+
+</div>
+
+<!-- PROFILE -->
+
+<div class="grid grid-cols-3 gap-8 mt-10">
+
+<div class="card text-center">
+
+{% if employee.profile_photo %}
+
+<img
+
+src="/{{ employee.profile_photo }}"
+
+class="w-44 h-44 rounded-full mx-auto object-cover border-4 border-indigo-100">
+
+{% else %}
+
+<div class="w-44 h-44 rounded-full bg-slate-200 flex items-center justify-center mx-auto text-6xl">
+
+👤
+
+</div>
+
+{% endif %}
+
+<h2 class="text-3xl font-bold mt-6">
+
+{{ employee.first_name }}
+
+{{ employee.last_name }}
+
+</h2>
+
+<p class="text-slate-500 mt-2">
+
+{{ employee.role }}
+
+</p>
+
+<div class="mt-5">
+
+<span
+
+class="px-5 py-2 rounded-full text-sm font-semibold
+
+{% if employee.status=='INVITED' %}
+
+bg-yellow-100 text-yellow-700
+
+{% elif employee.status=='ROADMAP_COMPLETED' %}
+
+bg-green-100 text-green-700
+
+{% elif employee.status=='ASSESSMENT_IN_PROGRESS' %}
+
+bg-purple-100 text-purple-700
+
+{% elif employee.status=='ONBOARDING_COMPLETED' %}
+
+bg-emerald-100 text-emerald-700
+
+{% else %}
+
+bg-blue-100 text-blue-700
+
+{% endif %}
+
+">
+
+{{ employee.status.replace("_"," ") }}
+
+</span>
+
+</div>
+
+</div>
+
+<div class="col-span-2 space-y-8">
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+👤 Personal Information
+
+</h2>
+
+<div class="grid grid-cols-2 gap-8">
+
+<div class="info">
+
+<div class="label">
+
+First Name
+
+</div>
+
+<div class="value">
+
+{{ employee.first_name }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Last Name
+
+</div>
+
+<div class="value">
+
+{{ employee.last_name }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Company Email
+
+</div>
+
+<div class="value">
+
+{{ employee.email }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Personal Email
+
+</div>
+
+<div class="value">
+
+{{ employee.personal_email }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Phone Number
+
+</div>
+
+<div class="value">
+
+{{ employee.phone }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Gender
+
+</div>
+
+<div class="value">
+
+{{ employee.gender }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Date of Birth
+
+</div>
+
+<div class="value">
+
+{{ employee.dob }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Blood Group
+
+</div>
+
+<div class="value">
+
+{{ employee.blood_group }}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+💼 Employment Information
+
+</h2>
+
+<div class="grid grid-cols-2 gap-8">
+
+<div class="info">
+
+<div class="label">
+
+Employee ID
+
+</div>
+
+<div class="value">
+
+{{ employee.id }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Role
+
+</div>
+
+<div class="value">
+
+{{ employee.role }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Department
+
+</div>
+
+<div class="value">
+
+{{ employee.department }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Reporting Manager
+
+</div>
+
+<div class="value">
+
+{{ employee.reporting_manager }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Office Location
+
+</div>
+
+<div class="value">
+
+{{ employee.office_location }}
+
+</div>
+
+</div>
+
+<div class="info">
+
+<div class="label">
+
+Joining Date
+
+</div>
+
+<div class="value">
+
+{{ employee.joining_date }}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🏠 Address
+
+</h2>
+
+<div class="grid grid-cols-2 gap-8">
+
+<div>
+
+<div class="label">
+
+Current Address
+
+</div>
+
+<div class="value">
+
+{{ employee.current_address }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="label">
+
+City
+
+</div>
+
+<div class="value">
+
+{{ employee.city }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="label">
+
+State
+
+</div>
+
+<div class="value">
+
+{{ employee.state }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="label">
+
+PIN Code
+
+</div>
+
+<div class="value">
+
+{{ employee.pincode }}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= EMERGENCY CONTACT ================= -->
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🆘 Emergency Contact
+
+</h2>
+
+<div class="grid grid-cols-3 gap-8">
+
+<div>
+
+<div class="label">
+
+Contact Name
+
+</div>
+
+<div class="value">
+
+{{ employee.emergency_name }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="label">
+
+Relationship
+
+</div>
+
+<div class="value">
+
+{{ employee.emergency_relationship }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="label">
+
+Phone Number
+
+</div>
+
+<div class="value">
+
+{{ employee.emergency_phone }}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= GOVERNMENT DOCUMENTS ================= -->
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🪪 Government Documents
+
+</h2>
+
+<div class="grid grid-cols-2 gap-8">
+
+<div class="border rounded-2xl p-6">
+
+<h3 class="font-bold text-lg mb-4">
+
+Aadhaar Card
+
+</h3>
+
+<p class="text-slate-600">
+
+{{ employee.aadhaar_number }}
+
+</p>
+
+<div class="flex gap-4 mt-6">
+
+<a
+
+href="/{{ employee.aadhaar_file }}"
+
+target="_blank"
+
+class="bg-indigo-600 text-white px-5 py-3 rounded-xl">
+
+View
+
+</a>
+
+<a
+
+href="/{{ employee.aadhaar_file }}"
+
+download
+
+class="border px-5 py-3 rounded-xl">
+
+Download
+
+</a>
+
+</div>
+
+</div>
+
+<div class="border rounded-2xl p-6">
+
+<h3 class="font-bold text-lg mb-4">
+
+PAN Card
+
+</h3>
+
+<p class="text-slate-600">
+
+{{ employee.pan_number }}
+
+</p>
+
+<div class="flex gap-4 mt-6">
+
+<a
+
+href="/{{ employee.pan_file }}"
+
+target="_blank"
+
+class="bg-indigo-600 text-white px-5 py-3 rounded-xl">
+
+View
+
+</a>
+
+<a
+
+href="/{{ employee.pan_file }}"
+
+download
+
+class="border px-5 py-3 rounded-xl">
+
+Download
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= BANK ================= -->
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🏦 Bank Details
+
+</h2>
+
+<div class="grid grid-cols-3 gap-8">
+
+<div>
+
+<div class="label">
+
+Bank Name
+
+</div>
+
+<div class="value">
+
+{{ employee.bank_name }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="label">
+
+Account Number
+
+</div>
+
+<div class="value">
+
+{{ employee.account_number }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="label">
+
+IFSC
+
+</div>
+
+<div class="value">
+
+{{ employee.ifsc }}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= EDUCATION ================= -->
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🎓 Education
+
+</h2>
+
+<div class="grid grid-cols-3 gap-8">
+
+<div>
+
+<div class="label">
+
+Qualification
+
+</div>
+
+<div class="value">
+
+{{ employee.qualification }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="label">
+
+College
+
+</div>
+
+<div class="value">
+
+{{ employee.college }}
+
+</div>
+
+</div>
+
+<div>
+
+<div class="label">
+
+Graduation Year
+
+</div>
+
+<div class="value">
+
+{{ employee.graduation_year }}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= LANGUAGES ================= -->
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🌍 Languages Known
+
+</h2>
+
+<div class="flex flex-wrap gap-3">
+
+{% for language in employee.languages.split(",") %}
+
+<span
+class="bg-indigo-100 text-indigo-700 px-5 py-2 rounded-full">
+
+{{ language }}
+
+</span>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- ================= RESUME ================= -->
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+📄 Resume
+
+</h2>
+
+{% if employee.resume_path %}
+
+<div class="flex justify-between items-center border rounded-2xl p-6">
+
+<div>
+
+<p class="font-semibold">
+
+Employee Resume
+
+</p>
+
+<p class="text-slate-500 text-sm mt-2">
+
+Uploaded during onboarding
+
+</p>
+
+</div>
+
+<div class="flex gap-4">
+
+<a
+
+href="/{{ employee.resume_path }}"
+
+target="_blank"
+
+class="bg-indigo-600 text-white px-5 py-3 rounded-xl">
+
+View Resume
+
+</a>
+
+<a
+
+href="/{{ employee.resume_path }}"
+
+download
+
+class="border px-5 py-3 rounded-xl">
+
+Download
+
+</a>
+
+</div>
+
+</div>
+
+{% else %}
+
+<div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-6">
+
+Resume not uploaded.
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- ================= PERFORMANCE ================= -->
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+📊 Employee Performance
+
+</h2>
+
+{% if employee.status=="ONBOARDING_COMPLETED" %}
+
+<a
+
+href="/company/assessment-report/{{employee.id}}"
+
+class="inline-flex items-center gap-3
+bg-indigo-600
+hover:bg-indigo-700
+transition
+text-white
+font-semibold
+px-8
+py-4
+rounded-2xl
+shadow-lg">
+
+📊
+
+View Assessment Report
+
+</a>
+
+<p class="text-slate-500 mt-4">
+
+View the employee's complete onboarding assessment, AI evaluation and final score.
+
+</p>
+
+{% else %}
+
+<div class="bg-yellow-50 border border-yellow-200 rounded-2xl p-6">
+
+<div class="flex gap-5">
+
+<div class="text-5xl">
+
+🔒
+
+</div>
+
+<div>
+
+<h3 class="text-xl font-bold text-yellow-700">
+
+Assessment Locked
+
+</h3>
+
+<p class="mt-3 text-slate-600">
+
+This employee hasn't completed the onboarding journey yet.
+
+The assessment report will automatically unlock once onboarding has been completed.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- ================= TIMELINE ================= -->
+
+<div class="card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🟢 Onboarding Timeline
+
+</h2>
+
+<div class="space-y-5">
+
+<div class="flex items-center gap-5">
+
+<span class="text-2xl">✅</span>
+
+Employee Invited
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<span class="text-2xl">
+
+{% if employee.first_login==0 %}✅{% else %}⏳{% endif %}
+
+</span>
+
+Password Changed
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<span class="text-2xl">
+
+{% if employee.profile_completed %}✅{% else %}⏳{% endif %}
+
+</span>
+
+Profile Completed
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<span class="text-2xl">
+
+{% if employee.resume_uploaded %}✅{% else %}⏳{% endif %}
+
+</span>
+
+Resume Uploaded
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<span class="text-2xl">
+
+{% if employee.status=="ROADMAP_COMPLETED"
+or employee.status=="ASSESSMENT_IN_PROGRESS"
+or employee.status=="ONBOARDING_COMPLETED" %}
+
+✅
+
+{% else %}
+
+⏳
+
+{% endif %}
+
+</span>
+
+Roadmap Completed
+
+</div>
+
+<div class="flex items-center gap-5">
+
+<span class="text-2xl">
+
+{% if employee.status=="ONBOARDING_COMPLETED" %}
+
+✅
+
+{% else %}
+
+⏳
+
+{% endif %}
+
+</span>
+
+Assessment Completed
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

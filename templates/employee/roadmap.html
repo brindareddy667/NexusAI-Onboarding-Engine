@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NexusAI | Learning Roadmap</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body class="bg-slate-50">
+
+{% include "components/flash_messages.html" %}
+
+<div class="max-w-7xl mx-auto py-10 px-6">
+
+    <!-- HEADER -->
+
+    <div class="flex items-start justify-between mb-8">
+
+        <div>
+
+            <a
+                href="/employee/dashboard"
+                class="text-indigo-600 font-semibold hover:underline">
+
+                ← Back to Dashboard
+
+            </a>
+
+            <h1 class="text-4xl font-extrabold mt-3">
+
+                Personalized Learning Roadmap
+
+            </h1>
+
+            <p class="text-slate-500 mt-2">
+
+                Complete your onboarding journey using your organization's knowledge base.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- PROGRESS -->
+
+    <div class="premium-card p-6 mb-8">
+
+        <div class="flex justify-between items-center mb-4">
+
+            <h2 class="text-xl font-bold">
+
+                Overall Progress
+
+            </h2>
+
+            <span class="text-indigo-600 font-bold text-lg">
+
+                {{ progress }}%
+
+            </span>
+
+        </div>
+
+        <div class="w-full bg-slate-200 rounded-full h-4 overflow-hidden">
+
+            <div
+                class="bg-indigo-600 h-4 rounded-full transition-all duration-500"
+                style="width: {{ progress }}%;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN GRID -->
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- ================================= -->
+        <!-- LEFT SIDEBAR -->
+        <!-- ================================= -->
+
+        <div class="lg:sticky lg:top-8 h-fit space-y-6">
+
+            <!-- KNOWLEDGE BASE -->
+
+            <div class="premium-card p-6">
+
+                <h2 class="text-2xl font-bold mb-6">
+
+                    Knowledge Base
+
+                </h2>
+
+                {% if documents|length == 0 %}
+
+                <div class="text-center py-10">
+
+                    <p class="text-slate-400">
+
+                        No documents uploaded yet.
+
+                    </p>
+
+                </div>
+
+                {% else %}
+
+                <div class="space-y-4 max-h-[420px] overflow-y-auto pr-2">
+
+                    {% for document in documents %}
+
+                    <div class="border rounded-2xl border-slate-200 p-4">
+
+                        <h3 class="font-semibold text-slate-800 break-all">
+
+                            📄 {{ document.file_name }}
+
+                        </h3>
+
+                        <p class="text-xs text-slate-400 mt-2">
+
+                            {{ document.uploaded_at }}
+
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-3 mt-4">
+
+                            <a
+
+                                href="/uploads/knowledge_base/{{ document.file_name }}"
+
+                                target="_blank"
+
+                                class="text-center border rounded-xl py-2 hover:bg-slate-50 transition">
+
+                                View
+
+                            </a>
+
+                            <button
+
+                                onclick="summarizeDocument({{ document.id }})"
+
+                                class="btn-indigo">
+
+                                Summary
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- AI SUMMARY -->
+
+            <div class="premium-card p-6">
+
+                <div class="flex items-center gap-3 mb-5">
+
+                    <div class="text-3xl">
+
+                        🧠
+
+                    </div>
+
+                    <h2 class="text-2xl font-bold">
+
+                        AI Summary
+
+                    </h2>
+
+                </div>
+
+                <div
+
+                    id="summaryPanel"
+
+                    class="min-h-[260px] max-h-[420px] overflow-y-auto leading-7 text-slate-700">
+
+                    <div class="text-center py-10">
+
+                        <div class="text-5xl mb-4">
+
+                            📚
+
+                        </div>
+
+                        <p class="font-semibold">
+
+                            No document selected
+
+                        </p>
+
+                        <p class="text-slate-500 mt-3">
+
+                            Select any document and click
+
+                            <strong>Summary</strong>
+
+                            to generate an AI-powered explanation.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================= -->
+        <!-- RIGHT PANEL STARTS HERE -->
+        <!-- ================================= -->
+
+        <div class="lg:col-span-2">
+
+            <div class="premium-card p-8">
+
+                <div class="flex items-center justify-between mb-8">
+
+                    <h2 class="text-3xl font-bold">
+
+                        Learning Roadmap
+
+                    </h2>
+
+                    <span class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full font-semibold">
+
+                        {{ roadmap|length }} Steps
+
+                    </span>
+
+                </div>
+
+                {% if roadmap|length == 0 %}
+
+<div class="text-center py-20">
+
+    <div class="text-7xl mb-6">
+
+        🚀
+
+    </div>
+
+    <h2 class="text-3xl font-bold mb-3">
+
+        Your roadmap hasn't been generated yet.
+
+    </h2>
+
+    <p class="text-slate-500 max-w-xl mx-auto">
+
+        Upload your resume to generate a personalized AI-powered onboarding roadmap tailored to your role and experience.
+
+    </p>
+
+</div>
+
+{% else %}
+
+<div class="space-y-8">
+
+{% for task in roadmap %}
+
+<div class="border border-slate-200 rounded-3xl p-8 hover:shadow-lg transition">
+
+    <!-- Header -->
+
+    <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6">
+
+        <div>
+
+            <span class="text-xs uppercase tracking-wider text-indigo-600 font-bold">
+
+                Step {{ task.step_number }}
+
+            </span>
+
+            <h3 class="text-2xl font-bold mt-2">
+
+                {{ task.title }}
+
+            </h3>
+
+        </div>
+
+        {% if task.estimated_time %}
+
+        <span class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full font-semibold whitespace-nowrap">
+
+            ⏱ {{ task.estimated_time }}
+
+        </span>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Task -->
+
+    <div class="mb-6">
+
+        <p class="font-semibold mb-2">
+
+            Task
+
+        </p>
+
+        <div class="bg-slate-50 rounded-2xl p-5 text-slate-600 leading-7">
+
+            {{ task.description }}
+
+        </div>
+
+    </div>
+
+    <!-- Reference -->
+
+    <!-- Reference -->
+
+{% if task.reference_name %}
+
+<div class="mb-6">
+
+    <p class="font-semibold mb-2">
+
+        Reference
+
+    </p>
+
+    <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4">
+
+        {% if task.reference_url %}
+
+        <a
+
+            href="{{ task.reference_url }}"
+
+            target="_blank"
+
+            class="text-indigo-700 font-semibold hover:underline">
+
+            🔗 {{ task.reference_name }}
+
+        </a>
+
+        {% else %}
+
+        <span class="text-slate-700">
+
+            📄 {{ task.reference_name }}
+
+        </span>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endif %}
+
+    <!-- Upload -->
+
+    {% if task.upload_required %}
+
+    <div class="mb-6">
+
+        <label class="font-semibold block mb-2">
+
+            Assignment Upload
+
+        </label>
+
+        <input
+
+            type="file"
+
+            class="w-full border rounded-xl p-3">
+
+    </div>
+
+    {% endif %}
+
+    <!-- Notes -->
+
+    <div class="mb-8">
+
+        <label class="font-semibold block mb-2">
+
+            Personal Notes
+
+        </label>
+
+        <textarea
+
+            rows="5"
+
+            class="w-full border rounded-2xl p-4 resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500"
+
+            placeholder="Write your notes here...">{{ task.notes }}</textarea>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+
+        {% if task.status == "COMPLETED" %}
+
+        <span class="text-emerald-600 font-bold text-lg">
+
+            ✅ Completed
+
+        </span>
+
+        <button
+
+            disabled
+
+            class="bg-emerald-500 text-white px-6 py-3 rounded-xl font-semibold cursor-default">
+
+            Completed
+
+        </button>
+
+        {% else %}
+
+        <span class="text-amber-500 font-bold text-lg">
+
+            ⏳ Pending
+
+        </span>
+
+        <button
+
+            onclick="completeTask({{ task.id }})"
+
+            class="btn-indigo">
+
+            Mark Complete
+
+        </button>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+{% if progress == 100 %}
+
+<div class="premium-card p-8 border-2 border-emerald-200 bg-emerald-50">
+
+    <div class="flex items-center justify-between">
+
+        <div>
+
+            <h2 class="text-2xl font-bold text-emerald-700">
+
+                🎉 Roadmap Completed
+
+            </h2>
+
+            <p class="text-slate-600 mt-2">
+
+                You've completed your onboarding roadmap. Your assessment is now unlocked.
+
+            </p>
+
+        </div>
+
+        <a
+
+            href="/employee/assessment"
+
+            class="btn-indigo">
+
+            Start Assessment
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endif %}
+
+</div>
+</div>
+</div>
+
+<!-- ================================= -->
+<!-- FLOATING NEXUSAI ASSISTANT -->
+<!-- ================================= -->
+
+<button
+id="chatButton"
+onclick="toggleChat()"
+class="fixed bottom-8 right-8 w-16 h-16 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-2xl shadow-2xl transition-all duration-300 z-50">
+
+💬
+
+</button>
+
+<div
+id="chatWindow"
+class="hidden fixed bottom-28 right-8 w-[420px] h-[600px] bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden z-50 flex flex-col">
+
+    <!-- Header -->
+
+    <div class="bg-indigo-600 text-white px-6 py-5">
+
+        <h2 class="text-xl font-bold">
+
+            NexusAI Assistant
+
+        </h2>
+
+        <p class="text-sm text-indigo-100 mt-1">
+
+            Ask questions about your company's knowledge base.
+
+        </p>
+
+    </div>
+
+    <!-- Messages -->
+
+    <div
+
+        id="chatMessages"
+
+        class="flex-1 overflow-y-auto bg-slate-50 p-5 space-y-4">
+
+        <div class="bg-white rounded-2xl border p-4">
+
+            👋 Welcome!
+
+            <br><br>
+
+            I can answer questions using your organization's uploaded documents.
+
+        </div>
+
+    </div>
+
+    <!-- Input -->
+
+    <div class="border-t p-4 bg-white">
+
+        <div class="flex gap-3">
+
+            <input
+
+                id="chatInput"
+
+                type="text"
+
+                placeholder="Ask anything..."
+
+                class="flex-1 border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-indigo-500">
+
+            <button
+
+                onclick="sendMessage()"
+
+                class="btn-indigo">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleChat(){
+
+    document
+    .getElementById("chatWindow")
+    .classList
+    .toggle("hidden");
+
+}
+
+async function summarizeDocument(documentId){
+
+    const panel =
+    document.getElementById("summaryPanel");
+
+    panel.innerHTML=`
+
+        <div class="flex justify-center items-center h-48">
+
+            <div class="text-center">
+
+                <div class="animate-spin rounded-full h-12 w-12 border-4 border-indigo-600 border-t-transparent mx-auto mb-5"></div>
+
+                <p class="text-slate-500">
+
+                    Generating AI Summary...
+
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+
+    const response =
+    await fetch("/employee/document-summary/"+documentId);
+
+    const data =
+    await response.json();
+
+    panel.innerHTML=`
+
+        <div>
+
+            <h3 class="text-xl font-bold mb-5">
+
+                AI Summary
+
+            </h3>
+
+            <div class="bg-slate-50 rounded-2xl p-5 whitespace-pre-wrap leading-8">
+
+                ${data.summary}
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+async function completeTask(taskId){
+
+    await fetch(
+
+        "/employee/task/"+taskId+"/complete",
+
+        {
+
+            method:"POST"
+
+        }
+
+    );
+
+    location.reload();
+
+}
+
+async function sendMessage(){
+
+    const input =
+    document.getElementById("chatInput");
+
+    const question =
+    input.value.trim();
+
+    if(question==="") return;
+
+    const messages =
+    document.getElementById("chatMessages");
+
+    messages.innerHTML += `
+
+        <div class="flex justify-end">
+
+            <div class="bg-indigo-600 text-white rounded-2xl px-4 py-3 max-w-[80%]">
+
+                ${question}
+
+            </div>
+
+        </div>
+
+    `;
+
+    input.value="";
+
+    messages.innerHTML += `
+
+        <div id="typing" class="flex justify-start">
+
+            <div class="bg-white border rounded-2xl px-4 py-3">
+
+                Thinking...
+
+            </div>
+
+        </div>
+
+    `;
+
+    messages.scrollTop =
+    messages.scrollHeight;
+
+    const response =
+    await fetch(
+
+        "/employee/chat",
+
+        {
+
+            method:"POST",
+
+            headers:{
+
+                "Content-Type":"application/json"
+
+            },
+
+            body:JSON.stringify({
+
+                message:question
+
+            })
+
+        }
+
+    );
+
+    const data =
+    await response.json();
+
+    document
+    .getElementById("typing")
+    .remove();
+
+    messages.innerHTML += `
+
+        <div class="flex justify-start">
+
+            <div class="bg-white border rounded-2xl px-4 py-3 max-w-[80%] whitespace-pre-wrap">
+
+                ${data.answer}
+
+            </div>
+
+        </div>
+
+    `;
+
+    messages.scrollTop =
+    messages.scrollHeight;
+
+}
+
+document
+.getElementById("chatInput")
+.addEventListener("keypress",function(e){
+
+    if(e.key==="Enter"){
+
+        sendMessage();
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

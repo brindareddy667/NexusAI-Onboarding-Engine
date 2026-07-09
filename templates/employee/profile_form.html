@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Complete Employee Profile | NexusAI
+</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link
+rel="stylesheet"
+href="/static/css/style.css">
+
+<style>
+
+body{
+
+background:#f8fafc;
+
+}
+
+.section-card{
+
+background:white;
+
+border-radius:24px;
+
+padding:35px;
+
+box-shadow:
+0 8px 30px rgba(0,0,0,.05);
+
+margin-bottom:30px;
+
+}
+
+.input{
+
+width:100%;
+
+padding:14px;
+
+border:1px solid #d1d5db;
+
+border-radius:14px;
+
+margin-top:8px;
+
+transition:.2s;
+
+}
+
+.input:focus{
+
+outline:none;
+
+border-color:#4f46e5;
+
+box-shadow:0 0 0 3px rgba(99,102,241,.15);
+
+}
+
+.upload-card{
+
+border:2px dashed #cbd5e1;
+
+border-radius:18px;
+
+padding:25px;
+
+text-align:center;
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.upload-card:hover{
+
+border-color:#6366f1;
+
+background:#eef2ff;
+
+}
+
+label{
+
+font-weight:600;
+
+color:#1e293b;
+
+display:block;
+
+margin-bottom:3px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="max-w-6xl mx-auto py-12">
+
+<!-- ================= HEADER ================= -->
+
+<div
+class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-3xl text-white p-10 shadow-xl">
+
+<h1 class="text-4xl font-bold">
+
+Welcome to NexusAI 👋
+
+</h1>
+
+<p class="mt-3 text-indigo-100">
+
+Complete your employee profile before accessing your personalized onboarding dashboard.
+
+</p>
+
+<div class="mt-8">
+
+<div class="flex justify-between text-sm mb-2">
+
+<span>
+
+Employee Information
+
+</span>
+
+<span>
+
+Step 1 of 5
+
+</span>
+
+</div>
+
+<div class="w-full bg-white/20 rounded-full h-3">
+
+<div
+class="bg-white rounded-full h-3"
+style="width:20%">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<form
+action="/employee/profile-form"
+method="POST"
+enctype="multipart/form-data"
+class="mt-10">
+
+<!-- ================= PERSONAL ================= -->
+
+<div class="section-card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+👤 Personal Information
+
+</h2>
+
+<div class="grid grid-cols-2 gap-6">
+
+<div>
+
+<label>
+
+First Name
+
+</label>
+
+<input
+name="first_name"
+required
+placeholder="e.g. John"
+maxlength="50"
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Last Name
+
+</label>
+
+<input
+name="last_name"
+placeholder="e.g. Doe"
+maxlength="50"
+required
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Date of Birth
+
+</label>
+
+<input
+type="date"
+name="dob"
+required
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Gender
+
+</label>
+
+<select
+name="gender"
+class="input"
+required>
+
+<option value="">Select Gender</option>
+
+<option>Male</option>
+
+<option>Female</option>
+
+<option>Other</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>
+
+Mobile Number
+
+</label>
+
+<input
+name="phone"
+required
+placeholder="e.g. 9876543210"
+maxlength="10"
+pattern="[0-9]{10}"
+title="Enter a valid 10-digit mobile number"
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Personal Email
+
+</label>
+
+<input
+type="email"
+name="personal_email"
+required
+placeholder="e.g. john.doe@email.com"
+class="input">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= EMPLOYMENT ================= -->
+
+<div class="section-card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+💼 Employment Information
+
+</h2>
+
+<div class="grid grid-cols-2 gap-6">
+
+<div>
+
+<label>
+
+Employee ID
+
+</label>
+
+<input
+readonly
+value="{{ employee.id }}"
+class="input bg-slate-100">
+
+</div>
+
+<div>
+
+<label>
+
+Role
+
+</label>
+
+<input
+readonly
+value="{{ employee.role }}"
+class="input bg-slate-100">
+
+</div>
+
+<div>
+
+<label>
+
+Department
+
+</label>
+
+<input
+name="department"
+placeholder="e.g. Software Engineering"
+maxlength="100"
+required
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Reporting Manager
+
+</label>
+
+<input
+name="reporting_manager"
+placeholder="e.g. Sarah Johnson"
+maxlength="100"
+required
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Office Location
+
+</label>
+
+<input
+name="office_location"
+placeholder="e.g. Hyderabad"
+maxlength="100"
+required
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Joining Date
+
+</label>
+
+<input
+type="date"
+name="joining_date"
+required
+class="input">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= ADDRESS ================= -->
+
+<div class="section-card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🏠 Address
+
+</h2>
+
+<div class="grid grid-cols-2 gap-6">
+
+<div class="col-span-2">
+
+<label>
+
+Current Address
+
+</label>
+
+<textarea
+name="current_address"
+placeholder="e.g. 123 MG Road, Hyderabad"
+rows="3"
+required
+maxlength="250"
+class="input"></textarea>
+
+</div>
+
+<div>
+
+<label>
+
+City
+
+</label>
+
+<input
+name="city"
+placeholder="e.g. Hyderabad"
+required
+maxlength="50"
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+State
+
+</label>
+
+<select
+name="state"
+required
+class="input">
+
+<option value="">Select State</option>
+
+<option>Andhra Pradesh</option>
+<option>Arunachal Pradesh</option>
+<option>Assam</option>
+<option>Bihar</option>
+<option>Chhattisgarh</option>
+<option>Goa</option>
+<option>Gujarat</option>
+<option>Haryana</option>
+<option>Himachal Pradesh</option>
+<option>Jharkhand</option>
+<option>Karnataka</option>
+<option>Kerala</option>
+<option>Madhya Pradesh</option>
+<option>Maharashtra</option>
+<option>Manipur</option>
+<option>Meghalaya</option>
+<option>Mizoram</option>
+<option>Nagaland</option>
+<option>Odisha</option>
+<option>Punjab</option>
+<option>Rajasthan</option>
+<option>Sikkim</option>
+<option>Tamil Nadu</option>
+<option>Telangana</option>
+<option>Tripura</option>
+<option>Uttar Pradesh</option>
+<option>Uttarakhand</option>
+<option>West Bengal</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>
+
+PIN Code
+
+</label>
+
+<input
+name="pincode"
+required
+maxlength="6"
+pattern="[0-9]{6}"
+title="Enter a valid 6-digit PIN code"
+class="input">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= EMERGENCY ================= -->
+
+<div class="section-card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🆘 Emergency Contact
+
+</h2>
+
+<div class="grid grid-cols-2 gap-6">
+
+<div>
+
+<label>
+
+Contact Name
+
+</label>
+
+<input
+name="emergency_name"
+placeholder="e.g. Ravi Kumar"
+required
+maxlength="100"
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Relationship
+
+</label>
+
+<input
+name="emergency_relationship"
+placeholder="e.g. Father"
+required
+maxlength="50"
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Contact Number
+
+</label>
+
+<input
+name="emergency_phone"
+placeholder="e.g. 9876543210"
+required
+maxlength="10"
+pattern="[0-9]{10}"
+title="Enter a valid 10-digit mobile number"
+class="input">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= DOCUMENTS ================= -->
+
+<div class="section-card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🪪 Government Documents
+
+</h2>
+
+<div class="grid grid-cols-2 gap-8">
+
+<div>
+
+<label>
+
+Aadhaar Number
+
+</label>
+
+<input
+name="aadhaar_number"
+placeholder="12-digit Aadhaar (e.g. 234567891234)"
+required
+maxlength="12"
+pattern="[0-9]{12}"
+title="Enter a valid 12-digit Aadhaar number"
+class="input">
+
+<label class="mt-5">
+
+Upload Aadhaar Card
+
+</label>
+
+<div class="upload-card mt-3">
+
+📄
+
+<br><br>
+
+<input
+type="file"
+name="aadhaar_file"
+required
+accept=".pdf,.jpg,.jpeg,.png">
+
+<p class="text-sm text-slate-500 mt-3">
+
+Accepted: PDF, JPG, PNG
+
+</p>
+
+</div>
+
+</div>
+
+<div>
+
+<label>
+
+PAN Number
+
+</label>
+
+<input
+name="pan_number"
+required
+placeholder="ABCDE1234F"
+style="text-transform:uppercase"
+maxlength="10"
+pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}"
+title="Enter a valid PAN number"
+style="text-transform:uppercase"
+class="input">
+
+<label class="mt-5">
+
+Upload PAN Card
+
+</label>
+
+<div class="upload-card mt-3">
+
+📄
+
+<br><br>
+
+<input
+type="file"
+name="pan_file"
+required
+accept=".pdf,.jpg,.jpeg,.png">
+
+<p class="text-sm text-slate-500 mt-3">
+
+Accepted: PDF, JPG, PNG
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= BANK DETAILS ================= -->
+
+<div class="section-card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🏦 Bank Details
+
+</h2>
+
+<div class="grid grid-cols-2 gap-6">
+
+<div>
+
+<label>
+
+Bank Name
+
+</label>
+
+<input
+name="bank_name"
+placeholder="e.g. HDFC Bank"
+required
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Account Number
+
+</label>
+
+<input
+name="account_number"
+required
+placeholder="e.g. 123456789012"
+pattern="[0-9]{9,18}"
+title="Enter a valid account number"
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+IFSC Code
+
+</label>
+
+<input
+name="ifsc"
+required
+placeholder="e.g. HDFC0001234"
+maxlength="11"
+pattern="^[A-Z]{4}0[A-Z0-9]{6}$"
+title="Enter a valid IFSC code"
+style="text-transform:uppercase"
+class="input">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= EDUCATION ================= -->
+
+<div class="section-card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+🎓 Education
+
+</h2>
+
+<div class="grid grid-cols-2 gap-6">
+
+<div>
+
+<label>
+
+Highest Qualification
+
+</label>
+
+<select
+name="qualification"
+required
+class="input">
+
+<option value="">Select Qualification</option>
+
+<option>High School</option>
+<option>Diploma</option>
+<option>B.Tech</option>
+<option>B.E.</option>
+<option>B.Sc</option>
+<option>B.Com</option>
+<option>BBA</option>
+<option>M.Tech</option>
+<option>MBA</option>
+<option>MCA</option>
+<option>M.Sc</option>
+<option>PhD</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>
+
+College / University
+
+</label>
+
+<input
+name="college"
+required
+maxlength="100"
+class="input">
+
+</div>
+
+<div>
+
+<label>
+
+Graduation Year
+
+</label>
+
+<select
+name="graduation_year"
+required
+class="input">
+
+<option value="">Select Year</option>
+
+{% for year in range(2010,2036) %}
+
+<option>{{year}}</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= ADDITIONAL ================= -->
+
+<div class="section-card">
+
+<h2 class="text-2xl font-bold mb-8">
+
+📄 Additional Information
+
+</h2>
+
+<div class="grid grid-cols-2 gap-6">
+
+<div>
+
+<label>
+
+Blood Group
+
+</label>
+
+<select
+name="blood_group"
+required
+class="input">
+
+<option value="">Select Blood Group</option>
+
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>AB+</option>
+<option>AB-</option>
+<option>O+</option>
+<option>O-</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label>
+
+Profile Photo
+
+</label>
+
+<div class="upload-card mt-2">
+
+📷
+
+<br><br>
+
+<input
+type="file"
+name="profile_photo"
+accept=".jpg,.jpeg,.png">
+
+<p class="text-sm text-slate-500 mt-3">
+
+JPG PNG JPEG
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- LANGUAGES -->
+
+<div class="mt-8">
+
+<div class="flex justify-between items-center">
+
+<label class="text-lg font-bold">
+
+🌍 Languages Known
+
+</label>
+
+<button
+
+type="button"
+
+onclick="addLanguage()"
+
+class="bg-indigo-600 text-white w-10 h-10 rounded-full text-xl hover:bg-indigo-700">
+
++
+
+</button>
+
+</div>
+
+<div
+id="languagesContainer"
+class="space-y-3 mt-5">
+
+<input
+
+name="languages"
+
+required
+
+maxlength="30"
+
+class="input"
+
+placeholder="Enter Language">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= REVIEW ================= -->
+
+<div class="section-card bg-indigo-50 border border-indigo-100">
+
+<div class="flex items-start gap-5">
+
+<div class="text-5xl">
+
+✅
+
+</div>
+
+<div>
+
+<h2 class="text-2xl font-bold">
+
+Almost Done!
+
+</h2>
+
+<p class="text-slate-600 mt-3 leading-7">
+
+Please verify all the information before submitting.
+
+Your profile will be visible to your HR department and will be used throughout your onboarding journey.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SUBMIT -->
+
+<div class="text-center mt-12">
+
+<button
+
+class="bg-indigo-600 hover:bg-indigo-700 transition text-white text-lg font-semibold px-12 py-5 rounded-2xl shadow-lg">
+
+Complete Employee Onboarding
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+function addLanguage(){
+
+const container = document.getElementById("languagesContainer");
+
+const row = document.createElement("div");
+
+row.className = "flex gap-3";
+
+row.innerHTML = `
+
+<input
+name="languages"
+class="input flex-1"
+placeholder="Enter Language">
+
+<button
+type="button"
+onclick="this.parentElement.remove()"
+class="bg-red-500 hover:bg-red-600 text-white px-5 rounded-xl">
+
+×
+
+</button>
+
+`;
+
+container.appendChild(row);
+
+}
+
+</script>
+
+</body>
+
+</html>

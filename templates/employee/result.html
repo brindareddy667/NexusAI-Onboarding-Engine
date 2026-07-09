@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NexusAI | Assessment Result</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body class="bg-slate-50">
+
+{% include "components/flash_messages.html" %}
+
+<div class="max-w-6xl mx-auto py-10 px-6">
+
+<div class="text-center mb-10">
+
+{% if company_view %}
+
+<h1 class="text-5xl font-extrabold">
+
+{{ employee.first_name }} {{ employee.last_name }}
+
+</h1>
+
+<p class="text-slate-500 mt-3">
+
+Employee Assessment Report
+
+</p>
+
+<a
+href="/company/assessments"
+class="inline-block mt-5 border rounded-xl px-6 py-3 hover:bg-slate-100">
+
+← Back to Dashboard
+
+</a>
+
+{% else %}
+
+<h1 class="text-5xl font-extrabold">
+
+AI Assessment Report
+
+</h1>
+
+<p class="text-slate-500 mt-3">
+
+NexusAI evaluated your onboarding readiness.
+
+</p>
+
+{% endif %}
+
+</div>
+
+<!-- Top Cards -->
+
+<div class="grid md:grid-cols-2 gap-8 mb-10">
+
+<!-- Score -->
+
+<div class="premium-card p-10 text-center">
+
+<div class="mx-auto w-44 h-44 rounded-full text-white flex flex-col justify-center items-center
+
+{% if assessment.score >= 85 %}
+
+bg-emerald-600
+
+{% elif assessment.score >= 60 %}
+
+bg-amber-500
+
+{% else %}
+
+bg-red-600
+
+{% endif %}
+
+">
+
+<p class="text-5xl font-bold">
+
+{{ assessment.score }}%
+
+</p>
+
+<p class="text-sm mt-2">
+
+Overall Score
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Verdict -->
+
+<div class="premium-card p-10">
+
+<h2 class="text-3xl font-bold mb-6">
+
+AI Recommendation
+
+</h2>
+
+{% if color=="emerald" %}
+
+<div class="bg-emerald-100 text-emerald-700 rounded-xl p-5 font-bold text-xl">
+
+✅ {{ verdict }}
+
+</div>
+
+{% elif color=="amber" %}
+
+<div class="bg-amber-100 text-amber-700 rounded-xl p-5 font-bold text-xl">
+
+⚠️ {{ verdict }}
+
+</div>
+
+{% else %}
+
+<div class="bg-red-100 text-red-700 rounded-xl p-5 font-bold text-xl">
+
+❌ {{ verdict }}
+
+</div>
+
+{% endif %}
+
+<p class="text-slate-500 mt-6">
+
+Your responses were evaluated using AI based on expected onboarding knowledge,
+technical understanding and workplace readiness.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+
+<div class="premium-card p-8 mb-10">
+
+<h2 class="text-3xl font-bold mb-8">
+
+Executive Summary
+
+</h2>
+
+<div class="grid md:grid-cols-4 gap-6">
+
+<!-- Overall Score -->
+
+<div class="bg-slate-50 rounded-2xl p-6 text-center border">
+
+<p class="text-slate-500">
+
+Overall Score
+
+</p>
+
+<p class="text-4xl font-bold text-indigo-600 mt-3">
+
+{{ assessment.score }}%
+
+</p>
+
+</div>
+
+<!-- Questions -->
+
+<div class="bg-slate-50 rounded-2xl p-6 text-center border">
+
+<p class="text-slate-500">
+
+Questions Evaluated
+
+</p>
+
+<p class="text-4xl font-bold mt-3">
+
+{{ questions|length }}
+
+</p>
+
+</div>
+
+<!-- Completion -->
+
+<div class="bg-slate-50 rounded-2xl p-6 text-center border">
+
+<p class="text-slate-500">
+
+Completion
+
+</p>
+
+<p class="text-4xl font-bold text-emerald-600 mt-3">
+
+100%
+
+</p>
+
+</div>
+
+<!-- Recommendation -->
+
+<div class="bg-slate-50 rounded-2xl p-6 text-center border">
+
+<p class="text-slate-500">
+
+Recommendation
+
+</p>
+
+<p class="text-lg font-bold mt-4">
+
+{{ verdict }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- AI Summary -->
+
+<div class="grid md:grid-cols-3 gap-8 mb-10">
+
+<!-- Strengths -->
+
+<div class="premium-card p-6">
+
+<h2 class="text-2xl font-bold text-emerald-600 mb-6">
+
+✅ Strengths
+
+</h2>
+
+<div class="space-y-3">
+
+{% for item in strengths.split('\n') %}
+
+{% if item.strip() %}
+
+<div class="flex gap-3">
+
+<div class="text-emerald-600">
+
+✔
+
+</div>
+
+<p>
+
+{{ item }}
+
+</p>
+
+</div>
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- Weaknesses -->
+
+<div class="premium-card p-6">
+
+<h2 class="text-2xl font-bold text-amber-600 mb-6">
+
+⚠️ Areas for Improvement
+
+</h2>
+
+<div class="space-y-3">
+
+{% for item in weaknesses.split('\n') %}
+
+{% if item.strip() %}
+
+<div class="flex gap-3">
+
+<div class="text-amber-600">
+
+•
+
+</div>
+
+<p>
+
+{{ item }}
+
+</p>
+
+</div>
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- Suggestions -->
+
+<div class="premium-card p-6">
+
+<h2 class="text-2xl font-bold text-indigo-600 mb-6">
+
+💡 AI Suggestions
+
+</h2>
+
+<div class="space-y-3">
+
+{% for item in suggestions.split('\n') %}
+
+{% if item.strip() %}
+
+<div class="flex gap-3">
+
+<div class="text-indigo-600">
+
+➜
+
+</div>
+
+<p>
+
+{{ item }}
+
+</p>
+
+</div>
+
+{% endif %}
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Question Review -->
+
+<div class="premium-card p-8">
+
+<h2 class="text-3xl font-bold mb-8">
+
+Question-wise Evaluation
+
+</h2>
+
+<div class="space-y-8">
+
+{% for question in questions %}
+
+<div class="border rounded-2xl p-6">
+
+<div class="flex justify-between items-center mb-4">
+
+<h3 class="font-bold text-xl">
+
+Question {{ loop.index }}
+
+</h3>
+
+<span class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full">
+
+{{ question.score }}/10
+
+</span>
+
+</div>
+
+<p class="font-semibold">
+
+Question
+
+</p>
+
+<p class="text-slate-600 mb-5">
+
+{{ question.question }}
+
+</p>
+
+<p class="font-semibold">
+
+Your Answer
+
+</p>
+
+<div class="bg-slate-50 rounded-xl p-4 mb-5">
+
+{{ question.employee_answer }}
+
+</div>
+
+<p class="font-semibold">
+
+AI Feedback
+
+</p>
+
+<div class="bg-indigo-50 rounded-xl p-4">
+
+{{ question.feedback }}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- Bottom Buttons -->
+
+{% if not company_view %}
+
+<div class="flex justify-center mt-10">
+
+<a
+href="/employee/dashboard"
+class="btn-indigo">
+
+Return to Dashboard
+
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

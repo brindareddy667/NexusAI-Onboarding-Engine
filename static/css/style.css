@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-300: #cbd5e1;
+    --slate-100: #f1f5f9;
+    --background: #f8fafc;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--background);
+    color: var(--slate-900);
+}
+
+.glass-nav {
+    backdrop-filter: blur(14px);
+    background: rgba(255,255,255,0.75);
+    border-bottom: 1px solid rgba(226,232,240,.8);
+}
+
+.premium-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    transition: all .3s ease;
+    box-shadow: 0 4px 20px rgba(15,23,42,.04);
+}
+
+.premium-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(15,23,42,.08);
+}
+
+.btn-indigo {
+    background: var(--primary);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.btn-indigo:hover {
+    background: var(--primary-dark);
+}
+
+.btn-dark {
+    background: var(--slate-900);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.btn-dark:hover {
+    background: #020617;
+}
+
+.hero-dark {
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(79,70,229,.25),
+            transparent 45%
+        ),
+        #020617;
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    background: #eef2ff;
+    color: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+}
+
+.workflow-step {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(15,23,42,.04);
+}
+
+.workflow-arrow {
+    text-align: center;
+    font-size: 24px;
+    color: #4f46e5;
+    font-weight: bold;
+}
+
+.portal-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 28px;
+    padding: 36px;
+    transition: .3s;
+}
+
+.portal-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(15,23,42,.08);
+}
+
+.lucide {
+    width: 24px;
+    height: 24px;
+}
+
+.workflow-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    backdrop-filter: blur(16px);
+    transition: all 0.3s ease;
+}
+
+.workflow-card:hover {
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-4px);
+}
+
+.workflow-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 16px 20px;
+    transition: all 0.25s ease;
+}
+
+.workflow-item:hover {
+    background: rgba(255,255,255,0.08);
+}

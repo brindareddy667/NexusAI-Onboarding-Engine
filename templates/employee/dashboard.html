@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NexusAI | Employee Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body class="bg-slate-100">
+
+{% include "components/flash_messages.html" %}
+
+<!-- ===================== -->
+<!-- NAVBAR -->
+<!-- ===================== -->
+
+<nav class="bg-white border-b border-slate-200">
+
+<div class="max-w-7xl mx-auto px-8 py-5 flex justify-between items-center">
+
+<div>
+
+<h2 class="text-3xl font-extrabold">
+
+Nexus<span class="text-indigo-600">AI</span>
+
+</h2>
+
+
+</div>
+
+<div class="flex items-center gap-8">
+
+
+<div class="relative">
+
+<button
+
+id="employeeMenuBtn"
+
+onclick="toggleEmployeeMenu()"
+
+class="flex items-center gap-3 border rounded-2xl px-3 py-2 hover:shadow">
+
+<div
+
+class="w-11 h-11 rounded-full bg-indigo-600 text-white flex justify-center items-center font-bold">
+
+{{ employee.full_name[0] }}
+
+</div>
+
+<div class="text-left">
+
+<p class="font-semibold">
+
+{{ employee.full_name }}
+
+</p>
+
+<p class="text-xs text-slate-500">
+
+Employee
+
+</p>
+
+</div>
+
+</button>
+
+<div
+
+id="employeeMenu"
+
+class="hidden absolute right-0 mt-3 bg-white rounded-2xl border shadow-xl overflow-hidden w-56">
+
+<a
+
+href="/employee/profile"
+
+class="block px-5 py-4 hover:bg-slate-50">
+
+My Profile
+
+</a>
+
+<a
+
+href="/employee/logout"
+
+class="block px-5 py-4 text-red-600 hover:bg-red-50">
+
+Logout
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- ===================== -->
+
+<main class="max-w-7xl mx-auto px-8 py-10">
+
+<!-- HERO -->
+
+<div class="rounded-3xl bg-gradient-to-r from-indigo-700 to-indigo-500 p-10 shadow-xl text-white mb-10">
+
+<div class="flex justify-between items-start">
+
+<div>
+
+<h1 class="text-5xl font-bold">
+
+Welcome back,
+
+{{ employee.full_name }}
+
+</h1>
+
+<p class="mt-4 text-indigo-100 text-lg">
+
+Track your onboarding journey, complete your learning roadmap, and prepare for your AI readiness assessment.
+
+</p>
+
+</div>
+
+<div class="text-right">
+
+<p class="uppercase text-indigo-200 tracking-widest text-sm">
+
+Overall Progress
+
+</p>
+
+{% if employee.status=="ONBOARDING_COMPLETED" %}
+
+<h2 class="text-6xl font-black mt-2">
+
+100%
+
+</h2>
+
+{% elif employee.status in ["ROADMAP_COMPLETED","ASSESSMENT_IN_PROGRESS"] %}
+
+<h2 class="text-6xl font-black mt-2">
+
+80%
+
+</h2>
+
+{% elif employee.resume_uploaded==1 %}
+
+<h2 class="text-6xl font-black mt-2">
+
+40%
+
+</h2>
+
+{% else %}
+
+<h2 class="text-6xl font-black mt-2">
+
+20%
+
+</h2>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="mt-10 bg-white/20 rounded-full h-4 overflow-hidden">
+
+{% if employee.status=="ONBOARDING_COMPLETED" %}
+
+<div class="bg-white h-4 w-full"></div>
+
+{% elif employee.status in ["ROADMAP_COMPLETED","ASSESSMENT_IN_PROGRESS"] %}
+
+<div class="bg-white h-4 w-4/5"></div>
+
+{% elif employee.resume_uploaded==1 %}
+
+<div class="bg-white h-4 w-2/5"></div>
+
+{% else %}
+
+<div class="bg-white h-4 w-1/5"></div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- MAIN ACTIONS -->
+<!-- ===================================== -->
+
+<div class="grid lg:grid-cols-3 gap-8 mb-12">
+
+<!-- ===================================== -->
+<!-- RESUME -->
+<!-- ===================================== -->
+
+<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 hover:shadow-lg transition">
+
+<div class="flex justify-between items-center">
+
+<h2 class="text-2xl font-bold">
+
+Resume
+
+</h2>
+
+<div class="w-14 h-14 rounded-2xl bg-indigo-100 flex items-center justify-center">
+
+<i data-lucide="file-text" class="w-7 h-7 text-indigo-600"></i>
+
+</div>
+
+</div>
+
+<p class="text-slate-500 mt-5 leading-7">
+
+Upload your latest resume so NexusAI can generate a personalized onboarding roadmap based on your experience and role.
+
+</p>
+
+{% if employee.resume_uploaded==1 %}
+
+<div class="mt-8 rounded-2xl bg-emerald-50 border border-emerald-100 p-5">
+
+<p class="font-semibold text-emerald-700">
+
+Resume Uploaded Successfully
+
+</p>
+
+<p class="text-sm text-slate-500 mt-2">
+
+{{ employee.resume_path.split("/")[-1] }}
+
+</p>
+
+</div>
+
+<a
+
+href="/employee/roadmap"
+
+class="block mt-8 text-center py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+
+View Resume & Continue
+
+</a>
+
+{% else %}
+
+<div class="mt-8 rounded-2xl bg-slate-50 border p-5">
+
+<p class="font-semibold">
+
+Resume Required
+
+</p>
+
+<p class="text-sm text-slate-500 mt-2">
+
+Only PDF documents are accepted.
+
+</p>
+
+</div>
+
+<button
+
+onclick="openResumeModal()"
+
+class="w-full mt-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+
+Upload Resume
+
+</button>
+
+{% endif %}
+
+</div>
+
+<!-- ===================================== -->
+<!-- ROADMAP -->
+<!-- ===================================== -->
+
+<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 hover:shadow-lg transition">
+
+<div class="flex justify-between items-center">
+
+<h2 class="text-2xl font-bold">
+
+AI Roadmap
+
+</h2>
+
+<div class="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center">
+
+<i data-lucide="map" class="w-7 h-7 text-violet-600"></i>
+
+</div>
+
+</div>
+
+<p class="text-slate-500 mt-5 leading-7">
+
+Follow your AI-generated onboarding roadmap designed specifically for your position within the organization.
+
+</p>
+
+{% if employee.resume_uploaded==0 %}
+
+<div class="mt-8 rounded-2xl bg-slate-50 border p-5">
+
+<p class="font-semibold">
+
+Roadmap Locked
+
+</p>
+
+<p class="text-sm text-slate-500 mt-2">
+
+Upload your resume to unlock roadmap generation.
+
+</p>
+
+</div>
+
+<button
+
+disabled
+
+class="w-full mt-8 py-4 rounded-2xl bg-slate-200 text-slate-500 font-semibold">
+
+Generate Roadmap
+
+</button>
+
+{% elif employee.status=="ACTIVE" %}
+
+<div class="mt-8 rounded-2xl bg-blue-50 border border-blue-100 p-5">
+
+<p class="font-semibold text-blue-700">
+
+Ready to Generate
+
+</p>
+
+<p class="text-sm text-slate-500 mt-2">
+
+Your personalized roadmap is ready to be created.
+
+</p>
+
+</div>
+
+<a
+
+href="/employee/roadmap"
+
+class="block mt-8 text-center py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+
+Generate Roadmap
+
+</a>
+
+{% else %}
+
+<div class="mt-8 rounded-2xl bg-emerald-50 border border-emerald-100 p-5">
+
+<p class="font-semibold text-emerald-700">
+
+Roadmap Available
+
+</p>
+
+<p class="text-sm text-slate-500 mt-2">
+
+Continue your personalized onboarding journey.
+
+</p>
+
+</div>
+
+<a
+
+href="/employee/roadmap"
+
+class="block mt-8 text-center py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+
+View Roadmap
+
+</a>
+
+{% endif %}
+
+</div>
+
+<!-- ===================================== -->
+<!-- ASSESSMENT -->
+<!-- ===================================== -->
+
+<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 hover:shadow-lg transition">
+
+<div class="flex justify-between items-center">
+
+<h2 class="text-2xl font-bold">
+
+Assessment
+
+</h2>
+
+<div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center">
+
+<i data-lucide="brain" class="w-7 h-7 text-emerald-600"></i>
+
+</div>
+
+</div>
+
+<p class="text-slate-500 mt-5 leading-7">
+
+Complete the AI readiness assessment to evaluate your understanding of the onboarding material and organizational knowledge.
+
+</p>
+
+{% if employee.status=="ONBOARDING_COMPLETED" %}
+
+<div class="mt-8 rounded-2xl bg-emerald-50 border border-emerald-100 p-5">
+
+<p class="font-semibold text-emerald-700">
+
+Assessment Completed
+
+</p>
+
+<p class="text-sm text-slate-500 mt-2">
+
+Your AI evaluation report is now available.
+
+</p>
+
+</div>
+
+<a
+
+href="/employee/result"
+
+class="block mt-8 text-center py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+
+View Results
+
+</a>
+
+{% elif employee.status in ["ROADMAP_COMPLETED","ASSESSMENT_IN_PROGRESS"] %}
+
+<div class="mt-8 rounded-2xl bg-blue-50 border border-blue-100 p-5">
+
+<p class="font-semibold text-blue-700">
+
+Assessment Unlocked
+
+</p>
+
+<p class="text-sm text-slate-500 mt-2">
+
+Complete the final evaluation to finish onboarding.
+
+</p>
+
+</div>
+
+<a
+
+href="/employee/assessment"
+
+class="block mt-8 text-center py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+
+Start Assessment
+
+</a>
+
+{% else %}
+
+<div class="mt-8 rounded-2xl bg-slate-50 border p-5">
+
+<p class="font-semibold">
+
+Assessment Locked
+
+</p>
+
+<p class="text-sm text-slate-500 mt-2">
+
+Complete your roadmap to unlock the assessment.
+
+</p>
+
+</div>
+
+<button
+
+disabled
+
+class="w-full mt-8 py-4 rounded-2xl bg-slate-200 text-slate-500 font-semibold">
+
+Locked
+
+</button>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- TIMELINE + AI SUMMARY -->
+<!-- ===================================== -->
+
+<div class="grid lg:grid-cols-3 gap-8 mb-10">
+
+<!-- ===================================== -->
+<!-- ONBOARDING TIMELINE -->
+<!-- ===================================== -->
+
+<div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm p-10">
+
+<h2 class="text-3xl font-bold mb-10">
+
+Onboarding Timeline
+
+</h2>
+
+<div class="relative ml-4">
+
+<!-- vertical line -->
+
+<div class="absolute left-5 top-2 bottom-2 w-0.5 bg-slate-200"></div>
+
+<!-- Account -->
+
+<div class="relative flex items-start gap-6 pb-10">
+
+<div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex justify-center items-center font-bold z-10">
+
+✓
+
+</div>
+
+<div>
+
+<h3 class="font-semibold text-lg">
+
+Account Created
+
+</h3>
+
+<p class="text-slate-500 mt-1">
+
+Your employee account has been successfully created.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Password -->
+
+<div class="relative flex items-start gap-6 pb-10">
+
+<div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex justify-center items-center font-bold z-10">
+
+✓
+
+</div>
+
+<div>
+
+<h3 class="font-semibold text-lg">
+
+Password Updated
+
+</h3>
+
+<p class="text-slate-500 mt-1">
+
+Your account credentials have been secured.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Resume -->
+
+<div class="relative flex items-start gap-6 pb-10">
+
+{% if employee.resume_uploaded==1 %}
+
+<div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex justify-center items-center font-bold z-10">
+
+✓
+
+</div>
+
+{% else %}
+
+<div class="w-10 h-10 rounded-full bg-slate-300 flex justify-center items-center font-bold z-10">
+
+3
+
+</div>
+
+{% endif %}
+
+<div>
+
+<h3 class="font-semibold text-lg">
+
+Resume Uploaded
+
+</h3>
+
+<p class="text-slate-500 mt-1">
+
+Upload your resume to personalize your onboarding.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Roadmap -->
+
+<div class="relative flex items-start gap-6 pb-10">
+
+{% if employee.status in ["ROADMAP_COMPLETED","ASSESSMENT_IN_PROGRESS","ONBOARDING_COMPLETED"] %}
+
+<div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex justify-center items-center font-bold z-10">
+
+✓
+
+</div>
+
+{% else %}
+
+<div class="w-10 h-10 rounded-full bg-slate-300 flex justify-center items-center font-bold z-10">
+
+4
+
+</div>
+
+{% endif %}
+
+<div>
+
+<h3 class="font-semibold text-lg">
+
+AI Roadmap Completed
+
+</h3>
+
+<p class="text-slate-500 mt-1">
+
+Complete every learning activity assigned by NexusAI.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Assessment -->
+
+<div class="relative flex items-start gap-6">
+
+{% if employee.status=="ONBOARDING_COMPLETED" %}
+
+<div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex justify-center items-center font-bold z-10">
+
+✓
+
+</div>
+
+{% else %}
+
+<div class="w-10 h-10 rounded-full bg-slate-300 flex justify-center items-center font-bold z-10">
+
+5
+
+</div>
+
+{% endif %}
+
+<div>
+
+<h3 class="font-semibold text-lg">
+
+Assessment Completed
+
+</h3>
+
+<p class="text-slate-500 mt-1">
+
+Finish the AI readiness assessment to complete onboarding.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- AI READINESS -->
+<!-- ===================================== -->
+
+<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8">
+
+<h2 class="text-2xl font-bold mb-8">
+
+AI Readiness
+
+</h2>
+
+{% if employee.status=="ONBOARDING_COMPLETED" %}
+
+<div class="text-center">
+
+<div class="w-40 h-40 rounded-full bg-indigo-600 text-white flex flex-col justify-center items-center mx-auto shadow-lg">
+
+<p class="text-5xl font-bold">
+
+{{ employee.assessment_score if employee.assessment_score is not none else "--" }}
+
+{% if employee.assessment_score is not none %}%{% endif %}
+
+</p>
+
+<p class="text-sm mt-2 uppercase tracking-wider">
+
+AI Score
+
+</p>
+
+</div>
+
+<h3 class="text-2xl font-bold mt-8">
+
+Assessment Completed
+
+</h3>
+
+<p class="text-slate-500 mt-3 leading-7">
+
+Your onboarding journey has been successfully completed. Your AI assessment report is available below.
+
+</p>
+
+<a
+href="/employee/result"
+class="mt-8 block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl py-4 font-semibold">
+
+View Assessment Report
+
+</a>
+
+</div>
+
+{% elif employee.status in ["ROADMAP_COMPLETED","ASSESSMENT_IN_PROGRESS"] %}
+
+<div class="text-center">
+
+<div class="w-36 h-36 rounded-full bg-blue-100 flex justify-center items-center mx-auto">
+
+<p class="text-3xl font-bold text-blue-700">
+
+Ready
+
+</p>
+
+</div>
+
+<h3 class="text-xl font-bold mt-8">
+
+Assessment Available
+
+</h3>
+
+<p class="text-slate-500 mt-3 leading-7">
+
+Complete your AI readiness assessment to finalize onboarding.
+
+</p>
+
+<a
+href="/employee/assessment"
+class="mt-8 block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl py-4 font-semibold">
+
+Start Assessment
+
+</a>
+
+</div>
+
+{% else %}
+
+<div class="text-center">
+
+<div class="w-36 h-36 rounded-full bg-slate-100 flex justify-center items-center mx-auto">
+
+<i data-lucide="lock" class="w-10 h-10 text-slate-500"></i>
+
+</div>
+
+<h3 class="text-xl font-bold mt-8">
+
+Assessment Locked
+
+</h3>
+
+<p class="text-slate-500 mt-3 leading-7">
+
+Complete your roadmap to unlock your AI readiness assessment.
+
+</p>
+
+<button
+disabled
+class="mt-8 w-full bg-slate-200 text-slate-500 rounded-2xl py-4 font-semibold">
+
+Locked
+
+</button>
+
+</div>
+
+{% endif %}
+
+</div>
+</div>
+
+<!-- ===================================== -->
+<!-- HR CONTACT -->
+<!-- ===================================== -->
+
+<!-- ===================================== -->
+<!-- HR CONTACT -->
+<!-- ===================================== -->
+
+<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-10 mb-10">
+
+    <div class="flex justify-between items-center mb-8">
+
+        <div>
+
+            <h2 class="text-3xl font-bold">
+                Need Assistance?
+            </h2>
+
+            <p class="text-slate-500 mt-2">
+                Contact your HR manager or onboarding coordinator if you experience any issues during your onboarding journey.
+            </p>
+
+        </div>
+
+        <div class="w-16 h-16 rounded-2xl bg-indigo-100 flex justify-center items-center">
+
+            <i data-lucide="headset" class="w-8 h-8 text-indigo-600"></i>
+
+        </div>
+
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- HR Name -->
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6">
+
+            <p class="text-sm text-slate-500">
+                HR Manager
+            </p>
+
+            <h3 class="text-xl font-semibold mt-2">
+                {{ company.hr_name if company.hr_name else "Not Assigned" }}
+            </h3>
+
+        </div>
+
+        <!-- Email -->
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6">
+
+            <p class="text-sm text-slate-500">
+                Email
+            </p>
+
+            <h3 class="text-lg font-semibold mt-2 break-all">
+                {{ company.hr_email if company.hr_email else "Not Available" }}
+            </h3>
+
+        </div>
+
+        <!-- Phone -->
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6">
+
+            <p class="text-sm text-slate-500">
+                Contact Number
+            </p>
+
+            <h3 class="text-xl font-semibold mt-2">
+                {{ company.hr_phone if company.hr_phone else "Not Available" }}
+            </h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- FOOTER -->
+<!-- ===================================== -->
+
+<footer class="text-center text-slate-400 text-sm py-6">
+
+Powered by <span class="font-semibold text-indigo-600">NexusAI</span>
+
+<br>
+
+AI-Powered Employee Onboarding Platform
+
+</footer>
+
+</main>
+
+<!-- ===================================== -->
+<!-- RESUME UPLOAD MODAL -->
+<!-- ===================================== -->
+
+<div
+
+id="resumeModal"
+
+class="fixed inset-0 bg-black/50 hidden justify-center items-center z-50">
+
+<div class="bg-white rounded-3xl w-full max-w-xl p-8 shadow-2xl">
+
+<h2 class="text-3xl font-bold">
+
+Upload Resume
+
+</h2>
+
+<p class="text-slate-500 mt-2 mb-8">
+
+Upload your latest resume in PDF format.
+
+</p>
+
+<form
+
+method="POST"
+
+action="/employee/upload-resume"
+
+enctype="multipart/form-data">
+
+<input
+
+type="file"
+
+name="resume"
+
+accept=".pdf"
+
+required
+
+class="w-full border border-slate-300 rounded-2xl p-4">
+
+<div class="flex justify-end gap-4 mt-8">
+
+<button
+
+type="button"
+
+onclick="closeResumeModal()"
+
+class="px-6 py-3 rounded-2xl border border-slate-300 hover:bg-slate-100">
+
+Cancel
+
+</button>
+
+<button
+
+class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-2xl font-semibold">
+
+Upload Resume
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+lucide.createIcons();
+
+function toggleEmployeeMenu(){
+
+document
+.getElementById("employeeMenu")
+.classList.toggle("hidden");
+
+}
+
+window.addEventListener("click",function(e){
+
+if(!e.target.closest("#employeeMenuBtn")){
+
+document
+.getElementById("employeeMenu")
+.classList.add("hidden");
+
+}
+
+});
+
+function openResumeModal(){
+
+document
+.getElementById("resumeModal")
+.classList.remove("hidden");
+
+document
+.getElementById("resumeModal")
+.classList.add("flex");
+
+}
+
+function closeResumeModal(){
+
+document
+.getElementById("resumeModal")
+.classList.remove("flex");
+
+document
+.getElementById("resumeModal")
+.classList.add("hidden");
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Login | NexusAI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+{% include "components/flash_messages.html" %}
+
+<nav class="glass-nav px-8 py-5">
+    <a href="/" class="text-2xl font-extrabold">
+        Nexus<span class="text-indigo-600">AI</span>
+    </a>
+</nav>
+
+<div class="flex justify-center items-center py-20 px-6">
+
+    <div class="premium-card w-full max-w-xl p-10">
+
+        <div class="mb-8">
+            <h1 class="text-3xl font-extrabold mb-2">
+                Employee Login
+            </h1>
+
+            <p class="text-slate-500">
+                Access your onboarding workspace.
+            </p>
+        </div>
+
+        <form method="POST">
+
+            <div class="mb-5">
+                <label class="block text-sm font-bold mb-2">
+                    Work Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    required
+                    class="w-full p-4 rounded-xl border border-slate-200 bg-slate-50"
+                >
+            </div>
+
+            <div class="mb-8">
+                <label class="block text-sm font-bold mb-2">
+                    Password
+                </label>
+
+                <div class="relative">
+
+    <input
+        id="employeePassword"
+        type="password"
+        name="password"
+        required
+        class="w-full p-4 rounded-xl border border-slate-200 bg-slate-50 pr-16">
+
+    <button
+        type="button"
+        id="employeePasswordIcon"
+        onclick="togglePassword('employeePassword','employeePasswordIcon')"
+        class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-indigo-600 font-semibold">
+
+        Show
+
+    </button>
+
+</div>
+            </div>
+
+            <button class="btn-indigo w-full">
+                Login
+            </button>
+
+            <p class="text-center mt-6 text-slate-500">
+
+    Need help accessing your account?
+
+</p>
+
+<p class="text-center text-indigo-600 font-semibold">
+
+    Contact your organization administrator.
+
+</p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

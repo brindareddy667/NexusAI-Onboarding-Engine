@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+
+# Environment Variables
+.env
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# SQLite
+database/nexus.db
+
+# Uploaded Files
+uploads/
+
+# Vector Database
+chroma_db/
+
+# Logs
+*.log
+
+# Vector Database
+vector_store/
+
+# SQLite Database
+database/nexus.db

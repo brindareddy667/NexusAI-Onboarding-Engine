@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusAI | Intelligent Employee Onboarding</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="bg-slate-50">
+
+    {% include "components/flash_messages.html" %}
+
+    <!-- HERO SECTION -->
+
+    <section class="hero-dark min-h-screen text-white">
+
+        <!-- NAVBAR -->
+
+        <nav class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold">
+                    N
+                </div>
+
+                <span class="text-2xl font-extrabold">
+                    Nexus<span class="text-indigo-400">AI</span>
+                </span>
+
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+
+                <a href="#about" class="text-slate-300 hover:text-white transition">
+                    About
+                </a>
+
+                <a href="#features" class="text-slate-300 hover:text-white transition">
+                    Features
+                </a>
+
+                <a href="#workflows" class="text-slate-300 hover:text-white transition">
+                    Workflows
+                </a>
+
+                <a href="/company/login" class="text-slate-300 hover:text-white transition">
+                    Company Login
+                </a>
+
+                <a href="/employee/login" class="text-slate-300 hover:text-white transition">
+                    Employee Login
+                </a>
+
+            </div>
+
+        </nav>
+
+        <!-- HERO CONTENT -->
+
+        <div class="max-w-6xl mx-auto px-6 py-32 text-center">
+
+            <div class="inline-flex items-center px-4 py-2 rounded-full border border-slate-700 bg-slate-900/40 text-slate-300 text-sm mb-8">
+                AI-Powered Employee Onboarding Platform
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight max-w-5xl mx-auto">
+
+                Transform Employee Onboarding Into
+
+                <span class="text-indigo-400">
+                    Intelligent Learning Experiences
+                </span>
+
+            </h1>
+
+            <p class="max-w-3xl mx-auto mt-8 text-lg text-slate-400 leading-8">
+
+                Convert organizational knowledge into personalized onboarding journeys,
+                AI-powered assistance, evidence-based validation, and measurable employee growth.
+
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mt-12">
+
+                <a href="/company/register" class="btn-indigo">
+                    Create Organization
+                </a>
+
+                <a href="/employee/login" class="btn-indigo">
+                    Employee Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about" class="max-w-5xl mx-auto px-6 py-24 text-center">
+
+        <h2 class="text-4xl font-extrabold mb-8">
+            About NexusAI
+        </h2>
+
+        <p class="text-slate-600 text-lg leading-9">
+
+            Traditional onboarding relies on static documentation, generic training programs,
+            and passive completion tracking. Employees are expected to consume large volumes
+            of information with little personalization or validation.
+
+            NexusAI transforms organizational knowledge into intelligent learning journeys
+            powered by AI, role-specific onboarding, evidence-based validation,
+            dynamic assessments, and measurable employee development.
+
+        </p>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section id="features" class="max-w-7xl mx-auto px-6 py-12">
+
+        <h2 class="text-4xl font-extrabold text-center mb-14">
+            Platform Capabilities
+        </h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="premium-card p-8">
+
+                <div class="feature-icon">
+                    <i data-lucide="brain"></i>
+                </div>
+
+                <h3 class="font-bold text-xl mt-5 mb-3">
+                    Personalized Learning Paths
+                </h3>
+
+                <p class="text-slate-500">
+                    Generate onboarding journeys tailored to employee roles and organizational requirements.
+                </p>
+
+            </div>
+
+            <div class="premium-card p-8">
+
+                <div class="feature-icon">
+                    <i data-lucide="book-open"></i>
+                </div>
+
+                <h3 class="font-bold text-xl mt-5 mb-3">
+                    Knowledge Intelligence
+                </h3>
+
+                <p class="text-slate-500">
+                    Transform internal documentation into searchable organizational knowledge.
+                </p>
+
+            </div>
+
+            <div class="premium-card p-8">
+
+                <div class="feature-icon">
+                    <i data-lucide="message-square"></i>
+                </div>
+
+                <h3 class="font-bold text-xl mt-5 mb-3">
+                    Knowledge Assistant
+                </h3>
+
+                <p class="text-slate-500">
+                    Ask questions and receive contextual answers grounded in company policies and SOPs.
+                </p>
+
+            </div>
+
+            <div class="premium-card p-8">
+
+                <div class="feature-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+
+                <h3 class="font-bold text-xl mt-5 mb-3">
+                    Evidence Validation
+                </h3>
+
+                <p class="text-slate-500">
+                    Validate learning through reviewed submissions and practical tasks.
+                </p>
+
+            </div>
+
+            <div class="premium-card p-8">
+
+                <div class="feature-icon">
+                    <i data-lucide="clipboard-list"></i>
+                </div>
+
+                <h3 class="font-bold text-xl mt-5 mb-3">
+                    Dynamic Assessments
+                </h3>
+
+                <p class="text-slate-500">
+                    Generate assessments directly from organizational knowledge.
+                </p>
+
+            </div>
+
+            <div class="premium-card p-8">
+
+                <div class="feature-icon">
+                    <i data-lucide="award"></i>
+                </div>
+
+                <h3 class="font-bold text-xl mt-5 mb-3">
+                    AI Evaluation
+                </h3>
+
+                <p class="text-slate-500">
+                    Automated evaluations based on performance.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WORKFLOWS -->
+
+<section id="workflows" class="hero-dark text-white py-24">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <h2 class="text-4xl font-extrabold text-center mb-4">
+            Platform Workflows
+        </h2>
+
+        <p class="text-center text-slate-400 max-w-3xl mx-auto mb-16">
+            NexusAI transforms organizational knowledge into structured onboarding
+            journeys that help organizations scale learning while enabling employees
+            to achieve faster productivity.
+        </p>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+
+            <!-- ORGANIZATION -->
+
+            <div class="workflow-card p-8">
+
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-3">
+                        Organization Workflow
+                    </h3>
+
+                    <p class="text-slate-400">
+                        Centralize onboarding, knowledge management,
+                        employee tracking and certification.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+
+                    <div class="workflow-item">
+                        Create Organization Workspace
+                    </div>
+
+                    <div class="workflow-item">
+                        Build Knowledge Base
+                    </div>
+
+                    <div class="workflow-item">
+                        Enroll Employees
+                    </div>
+
+                    <div class="workflow-item">
+                        Monitor Progress
+                    </div>
+
+                    <div class="workflow-item">
+                        Review Outcomes
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- EMPLOYEE -->
+
+            <div class="workflow-card p-8">
+
+                <div class="mb-8">
+                    <h3 class="text-2xl font-bold mb-3">
+                        Employee Workflow
+                    </h3>
+
+                    <p class="text-slate-400">
+                        Follow a personalized learning journey designed
+                        around role-specific knowledge and validation.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+
+                    <div class="workflow-item">
+                        Access Learning Workspace
+                    </div>
+
+                    <div class="workflow-item">
+                        Generate Personalized Roadmap
+                    </div>
+
+                    <div class="workflow-item">
+                        Complete Learning Modules
+                    </div>
+
+                    <div class="workflow-item">
+                        Submit Practical Evidence
+                    </div>
+
+                    <div class="workflow-item">
+                        AI Based Assessment & Evaluation
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- PORTAL ACCESS -->
+
+    <section class="max-w-7xl mx-auto px-6 py-24">
+
+        <h2 class="text-4xl font-extrabold text-center mb-14">
+            Get Started
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <div class="portal-card">
+
+                <h3 class="text-3xl font-bold mb-4">
+                    Organization Portal
+                </h3>
+
+                <p class="text-slate-500 mb-8">
+                    Manage employees, organizational knowledge, onboarding programs,
+                    assessments and certifications from a centralized workspace.
+                </p>
+
+                <a href="/company/register" class="btn-indigo">
+                    Create Organization
+                </a>
+
+            </div>
+
+            <div class="portal-card">
+
+                <h3 class="text-3xl font-bold mb-4">
+                    Employee Portal
+                </h3>
+
+                <p class="text-slate-500 mb-8">
+                    Access personalized onboarding journeys, assessments,
+                    certifications and progress tracking.
+                </p>
+
+                <a href="/employee/login" class="btn-indigo">
+                    Employee Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

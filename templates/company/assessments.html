@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Assessment Results | NexusAI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body class="bg-slate-50">
+
+{% include "components/flash_messages.html" %}
+
+<div class="max-w-7xl mx-auto py-12 px-6">
+
+<!-- HEADER -->
+
+<div class="flex justify-between items-center mb-10">
+
+<div>
+
+<h1 class="text-4xl font-extrabold">
+Assessment Results
+</h1>
+
+<p class="text-slate-500 mt-2">
+Monitor employee onboarding assessment performance.
+</p>
+
+</div>
+
+<a
+href="/company/dashboard"
+class="px-5 py-3 border rounded-xl hover:bg-slate-100">
+
+← Back to Dashboard
+
+</a>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="premium-card p-8">
+
+<h2 class="text-2xl font-bold mb-6">
+
+Employee Assessment Report
+
+</h2>
+
+<table class="w-full">
+
+<thead>
+
+<tr class="border-b">
+
+<th class="text-left py-4">Employee</th>
+
+<th class="text-left">Role</th>
+
+<th class="text-left">Status</th>
+
+<th class="text-left">Score</th>
+
+<th class="text-left">Recommendation</th>
+
+<th class="text-left">Completed</th>
+
+<th class="text-left">
+
+Action
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% if results|length == 0 %}
+
+<tr>
+
+<td colspan="6"
+class="text-center py-10 text-slate-400">
+
+No assessment data available.
+
+</td>
+
+</tr>
+
+{% endif %}
+
+{% for employee in results %}
+
+<tr class="border-b">
+
+<td class="py-5 font-semibold">
+
+{{ employee.full_name }}
+
+</td>
+
+<td>
+
+{{ employee.role }}
+
+</td>
+
+<td>
+
+{% if employee.status=="INVITED" %}
+
+<span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs">
+
+INVITED
+
+</span>
+
+{% elif employee.status=="ACTIVE" %}
+
+<span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs">
+
+ACTIVE
+
+</span>
+
+{% elif employee.status=="ROADMAP_IN_PROGRESS" %}
+
+<span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs">
+
+ROADMAP IN PROGRESS
+
+</span>
+
+{% elif employee.status=="ROADMAP_COMPLETED" %}
+
+<span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs">
+
+ROADMAP COMPLETED
+
+</span>
+
+{% elif employee.status=="ASSESSMENT_IN_PROGRESS" %}
+
+<span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs">
+
+ASSESSMENT IN PROGRESS
+
+</span>
+
+{% elif employee.status=="ONBOARDING_COMPLETED" %}
+
+<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">
+
+ONBOARDING COMPLETED
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if employee.score %}
+
+<span class="font-bold text-indigo-600">
+
+{{ employee.score }}%
+
+</span>
+
+{% else %}
+
+—
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if employee.score %}
+
+{% if employee.score >= 90 %}
+
+<span class="text-green-600 font-semibold">
+
+Ready for Projects
+
+</span>
+
+{% elif employee.score >= 75 %}
+
+<span class="text-yellow-600 font-semibold">
+
+Ready with Guidance
+
+</span>
+
+{% else %}
+
+<span class="text-red-600 font-semibold">
+
+Needs More Training
+
+</span>
+
+{% endif %}
+
+{% else %}
+
+<span class="text-slate-400">
+
+Pending
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if employee.completed_at %}
+
+{{ employee.completed_at }}
+
+{% else %}
+
+—
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a
+href="/company/assessment-report/{{ employee.id }}"
+class="text-indigo-600 font-semibold hover:text-indigo-800">
+
+View Report →
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,185 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+{% set category, message = messages[-1] %}
+
+<div
+id="flash-message"
+class="fixed top-6 right-6 z-[9999] w-[380px]">
+
+<div
+class="rounded-2xl shadow-2xl border overflow-hidden bg-white">
+
+<div
+class="h-1
+{% if category=='success' %}
+bg-emerald-500
+{% elif category=='error' %}
+bg-red-500
+{% elif category=='warning' %}
+bg-amber-500
+{% else %}
+bg-indigo-500
+{% endif %}">
+</div>
+
+<div class="flex items-start gap-4 p-5">
+
+<div>
+
+{% if category=="success" %}
+
+<div class="w-11 h-11 rounded-full bg-emerald-100 flex items-center justify-center">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+class="w-6 h-6 text-emerald-600"
+fill="none"
+viewBox="0 0 24 24"
+stroke="currentColor">
+
+<path stroke-linecap="round"
+stroke-linejoin="round"
+stroke-width="2"
+d="M5 13l4 4L19 7"/>
+
+</svg>
+
+</div>
+
+{% elif category=="error" %}
+
+<div class="w-11 h-11 rounded-full bg-red-100 flex items-center justify-center">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+class="w-6 h-6 text-red-600"
+fill="none"
+viewBox="0 0 24 24"
+stroke="currentColor">
+
+<path stroke-linecap="round"
+stroke-linejoin="round"
+stroke-width="2"
+d="M6 18L18 6M6 6l12 12"/>
+
+</svg>
+
+</div>
+
+{% elif category=="warning" %}
+
+<div class="w-11 h-11 rounded-full bg-yellow-100 flex items-center justify-center">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+class="w-6 h-6 text-yellow-600"
+fill="none"
+viewBox="0 0 24 24"
+stroke="currentColor">
+
+<path stroke-linecap="round"
+stroke-linejoin="round"
+stroke-width="2"
+d="M12 9v2m0 4h.01M5.07 19h13.86a2 2 0 001.74-3L13.74 4a2 2 0 00-3.48 0L3.33 16a2 2 0 001.74 3z"/>
+
+</svg>
+
+</div>
+
+{% else %}
+
+<div class="w-11 h-11 rounded-full bg-indigo-100 flex items-center justify-center">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+class="w-6 h-6 text-indigo-600"
+fill="none"
+viewBox="0 0 24 24"
+stroke="currentColor">
+
+<path stroke-linecap="round"
+stroke-linejoin="round"
+stroke-width="2"
+d="M13 16h-1v-4h-1m1-4h.01"/>
+
+</svg>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="flex-1">
+
+<h3 class="font-bold text-slate-800">
+
+{% if category=="success" %}
+Success
+{% elif category=="error" %}
+Error
+{% elif category=="warning" %}
+Warning
+{% else %}
+Notice
+{% endif %}
+
+</h3>
+
+<p class="text-slate-600 mt-1">
+
+{{ message }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const flash=document.getElementById("flash-message");
+
+flash.animate(
+
+[
+{opacity:0,transform:"translateX(50px)"},
+{opacity:1,transform:"translateX(0)"}
+],
+
+{
+duration:300,
+fill:"forwards"
+}
+
+);
+
+setTimeout(()=>{
+
+flash.animate(
+
+[
+{opacity:1},
+{opacity:0}
+],
+
+{
+duration:400,
+fill:"forwards"
+}
+
+);
+
+setTimeout(()=>{
+
+flash.remove();
+
+},400);
+
+},3000);
+
+</script>
+
+{% endif %}
+{% endwith %}
